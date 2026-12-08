@@ -1,0 +1,11 @@
+item,value
+Project,Student-Voice
+Merged data folder,C:\Users\Admin\Documents\Github\Student-Voice\Data\Merged
+Total CSV files,24
+SCAD master records,531
+University context records,25
+First-time undergraduate records,150
+TVET college enrolment records,50
+SCAD event ID uniqueness,True
+University institution-year key uniqueness,True
+Final verification,True
