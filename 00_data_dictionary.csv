@@ -1,0 +1,19 @@
+file,source_document,what_it_contains,data_rows,caveats
+derived_university_damage_per_student_2005_2014.csv,Q1021 reply + DHET Table 5 (derived),Damage per enrolled student joining two sources,4,Derived; enrolment year differs from damage window; Fort Hare dominates
+escalation_ladder_reference_and_mapping.csv,Sasria presentation slide 36 + Proposed Solution,OECD/EU-VRi 4-stage ladder next to your 6-stage ladder with suggested mapping,10,"Mapping column is a suggestion, not from the source"
+fmf_financial_and_policy_consequences_2015_2017.csv,Commission of Inquiry report Ch.1,"Rand figures for damage, fee freeze, NSFAS, insourcing",19,Figures as reported in Commission
+fmf_protest_timeline_2015_2016.csv,Commission of Inquiry report Ch.1,"Dated #FeesMustFall events, triggers and responses",14,Narrative-derived; Commission itself says it is one version with no pretensions to meticulous accuracy
+nsfas_loans_bursaries_2011_2014.csv,DHET Statistics 2014 Table 65,"NSFAS recipients and amounts, HEI and TVET",4,Amounts in rand
+public_hei_enrolment_2014_by_institution.csv,DHET Statistics 2014 Table 5,"Headcount by race, gender and mode per university",25,Use as institution size denominator
+public_hei_first_time_undergraduates_2009_2014.csv,DHET Statistics 2014 Table 3,First-time undergraduates per institution per year (long format),150,Time series 2009-2014
+public_tvet_colleges_enrolment_2014_by_college.csv,DHET Statistics 2014 Table 17,Enrolment per TVET college by qualification category,50,Row sums verified against totals
+reported_damage_estimates_cross_source_registry.csv,Proposed Solution + other sources,"Side-by-side registry of damage figures cited, with verification flag",14,Shows conflicting estimates for the same events
+sasria_event_loss_history_1994_2025.csv,Sasria presentation May 2026,Insured special-risk event losses (not inflated),25,"Event categories are my assignment; includes student protest events 2015, 2016, 2025"
+sasria_loss_ratio_history_2013_2026.csv,Sasria presentation May 2026,Annual Sasria loss ratio,13,2025-26 covers 9 months only
+student_grievances_and_demands_2015_2016.csv,Commission of Inquiry report Ch.1,Student demands by organisation with assigned category,14,Category column is my assignment
+tvet_protest_damage_by_college_1994_2014.csv,"Q1021 reply (DHET, 2014)",Cumulative damage per TVET college,31,18 colleges with zero damage are not listed individually
+tvet_protest_damage_by_year_1994_2014.csv,"Q1021 reply (DHET, 2014)",Annual TVET college protest damage 1994-2014,21,Long baseline pre-2015; one college not reported
+university_protest_damage_by_institution_2005_2014.csv,"Q1021 reply (DHET, 2014)",Cumulative university damage by institution,13,Includes zero-damage institutions (useful negatives)
+university_protest_damage_by_year_2005_2014.csv,"Q1021 reply (DHET, 2014)",Annual cost of student-protest damage to universities,10,Outcome/target variable; 10 universities had not reported
+university_related_labour_disputes_2024.csv,CWAO 2024 Strike Barometer,"Only the 4 university-sector disputes (UCT, Univ. of Pretoria, Nelson Mandela University x2); UP row notes students joining",4,"Staff, not student, disputes; included as institutional-conflict context"
+university_vandalism_repair_costs_2020_2021.csv,Ministry media statement 26 Mar 2021,Repair costs by institution for 2020-21 vandalism/arson,10,"Based on 21 universities; 3 not yet reporting; totals R32,791,397.39"
