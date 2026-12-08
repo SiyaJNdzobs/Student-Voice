@@ -1,0 +1,6 @@
+check,passed
+SCAD rows preserved,True
+SCAD event IDs unique,True
+University context has 25 institutions,True
+Undergraduate institution-year keys unique,True
+TVET enrolment has 50 colleges,True
