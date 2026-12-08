@@ -1,6 +1,9 @@
 check,passed
-SCAD rows preserved,True
+SCAD rows preserved (531),True
 SCAD event IDs unique,True
 University context has 25 institutions,True
 Undergraduate institution-year keys unique,True
 TVET enrolment has 50 colleges,True
+TVET context has 50 colleges & Tshwane North NaN preserved,True
+University campus reference has 120 unique campuses across 26 universities,True
+All Merged CSVs non-empty,True
