@@ -1,79 +1,217 @@
 # Student-Voice
 
-**Transparent grievance-to-resolution, early-warning, and risk-education platform for South African higher education institutions** *(DIRISA Student Datathon Challenge 2026 — Team OptiMinds, Sol Plaatje University)*.
+**An early intervention and Education on Protest Dynamics education platform for South African higher education institutions.**
 
-Opted Challenge Pillars: **Early Intervention** and **Education**, with **Sasria** integrated as a core institutional resilience stakeholder while strictly upholding students' right to lawful, peaceful protest.
+Developed by **Team OptiMinds, Sol Plaatje University**, for the **DIRISA Student Datathon Challenge 2026**.
 
-**Deployed App:** `[Live App Link — Local Ready via streamlit run App/app.py | Cloud URL Pending]`
+Student-Voice focuses on two challenge pillars: **Early Intervention** and **Education**. It also incorporates Sasria's role in institutional resilience and the financial risks associated with damage to public and educational infrastructure.
 
----
-
-## What the App Does
-
-**Student-Voice** replaces fragmented letters, emails, and unlogged meetings with one transparent workspace across a public National Overview and four connected portals (`App/app.py` + `App/engine.py`):
-1. **National Stability & Risk Overview (Landing Page):** Displays the `2000–2026` national higher-education infrastructure damage timeline (`Q1021`, `SAnews`, `Business Day`, `Ministry`, `Parliament/DM`), academic-calendar protest seasonality (`SCAD`), and coded grievance drivers (`57.1%` funding/fees), alongside core Sasria special-risk context and portal entry cards.
-2. **Student Portal:** Submit private queries or collective petitions, preview automated Hybrid NLP routing (`conf < 0.65` human review flag), inspect external-agency tags (`NSFAS`, `DHET`, `Municipality`), contest classifications, and track live SLA progress.
-3. **SRC & Handler Queue:** Prioritizes tickets by SLA urgency and repeat/collective escalation stage, filters external bottlenecks, and logs confirmed handler corrections into `Monitoring/handler_corrections_log.csv`.
-4. **Management Dashboard & Core Sasria Resilience Hub:** Shows the campus-level `Low (<35)`, `Medium (35–64)`, and `High (>=65)` Early-Warning Scorecard (`0.766` ROC-AUC), live stress simulator, and an isolated **Sasria Resilience Hub** (strictly walled off from all student grievance records).
-5. **Learn Hub & Platform Transparency:** Explains query routing, SLA timelines, peaceful protest protections, and verified empirical costs of property damage.
-
-### Run Locally
-```bash
-pip install -r requirements.txt
-streamlit run App/app.py
-```
+**Live Application:** Local setup available; cloud deployment link pending.
 
 ---
 
-## Project Structure
+## 1. About the Project
+
+Student-Voice helps students, Student Representative Councils (SRCs), and university management address grievances before they escalate into serious conflict or disruptive protests.
+
+It provides a central platform where students can submit queries and petitions, track their progress, and understand how their concerns are handled. SRCs and university staff can manage reports, monitor response times, identify recurring problems, and prioritise unresolved issues.
+
+The platform also educates the university community about grievance procedures, lawful and peaceful protest, and the potential consequences of infrastructure damage. These consequences may include financial losses, damaged facilities, interrupted classes, postponed examinations, and disruptions to academic activities.
+
+Student-Voice supports students' right to lawful, peaceful protest. Its purpose is not to prevent or monitor students for participating in protests, but to help institutions respond to grievances earlier, improve accountability, and reduce the risk of avoidable damage and disruption.
+
+## 2. Key Features
+
+### National Overview
+
+- Presents a historical overview of infrastructure damage and student protests in higher education from 2000 to 2026.
+- Highlights academic-calendar periods associated with increased protest activity.
+- Displays common grievance drivers, including funding and student fees, which account for 57.1% of the coded grievances analysed.
+- Provides context on Sasria's role in covering qualifying special risks.
+
+### Student Portal
+
+- Submit individual queries and collective petitions.
+- Track the progress of submitted complaints.
+- View estimated service-level agreement (SLA) timelines.
+- Understand how queries are categorised and routed.
+- Request a review when an automated classification is incorrect.
+- Identify matters that may require external organisations, such as NSFAS, DHET, or municipalities.
+
+### SRC and Handler Queue
+
+- Organises incoming grievances for review and resolution.
+- Prioritises cases according to urgency, response deadlines, and repeated or collective concerns.
+- Highlights delays and issues requiring external intervention.
+- Records confirmed handler corrections to improve monitoring and future classification.
+
+### Management Dashboard
+
+- Provides campus-level early-warning indicators.
+- Classifies risk into Low, Medium, and High categories.
+- Allows users to explore simulated changes in risk conditions.
+- Presents an institutional resilience section covering Sasria-related risk information, separate from student grievance records.
+
+### Learn Hub and Transparency
+
+- Explains the grievance submission and resolution process.
+- Provides information about response times and escalation procedures.
+- Educates students about lawful, peaceful protest and relevant rights.
+- Presents evidence on the financial and academic consequences of infrastructure damage.
+
+---
+
+## 3. Model Evaluation Results
+
+Student-Voice uses a query classification model to assist with grievance routing and an early-warning system to help institutions identify periods of elevated infrastructure-damage risk.
+
+The reported results below come from the project's documented model evaluations.
+
+### Query Classification Model
+
+**Model:** TF-IDF with Logistic Regression and a rule-based fallback.
+
+| Evaluation                                 | Result |
+| ------------------------------------------ | -----: |
+| Sandbox accuracy                           | 100.0% |
+| Sandbox Macro-F1                           | 100.0% |
+| Real-text Rule-based Macro-F1 (39 records) |  62.4% |
+| Real-text Hybrid Macro-F1 (39 records)     |  61.3% |
+| Real-text Hybrid accuracy                  |  59.0% |
+| Real-text cases flagged for human review   |  46.2% |
+
+The sandbox results demonstrate performance on the controlled test data, while the real-text results provide a more realistic indication of performance on the limited available sample.
+
+The system flags lower-confidence classifications for human review rather than relying entirely on automated decisions. Further evaluation and retraining are planned as real student queries become available.
+
+### Early-Warning Risk Model
+
+**Model:** Six-driver weighted risk scorecard, producing a risk score from 0 to 100.
+
+| Evaluation metric                                              | Result |
+| -------------------------------------------------------------- | -----: |
+| ROC-AUC                                                        |  0.766 |
+| PR-AUC                                                         |  0.461 |
+| Brier score                                                    |  0.129 |
+| High-risk months with observed damage                          |  48.5% |
+| Share of months classified as High risk                        |  16.7% |
+| Events identified by Medium- and High-risk categories combined |  84.8% |
+
+**Evaluation scope:** Out-of-time test covering 2023–2026, with 4,431 campus-month records and a 19.05% event base rate.
+
+The scorecard provides an interpretable risk indicator for university management. It identifies periods requiring closer attention without claiming that a protest or infrastructure-damage event will necessarily occur.
+
+### Additional Early-Warning Models
+
+The project also evaluated machine-learning models against a static-prior baseline.
+
+| Model                  | ROC-AUC | PR-AUC |
+| ---------------------- | ------: | -----: |
+| L2 Logistic Regression |   0.769 |  0.470 |
+| HistGradientBoosting   |   0.767 |  0.464 |
+| Static Prior Baseline  |   0.572 |  0.236 |
+
+An additional evaluation accounting for a two-month publication delay achieved a ROC-AUC of 0.704.
+
+These comparisons indicate that the machine-learning models provide stronger discrimination between event and non-event periods than the static-prior baseline on the evaluated data.
+
+**Important:** These are evaluation results, not guarantees of future performance. The real-text classification sample is small, and performance should be reassessed as more representative student-submitted data becomes available.
+
+---
+
+## 4. Project Structure
 
 ```text
 Student-Voice/
-├── Docs/                                      # Challenge brief, living design log & Final Proposed Solution
+├── Docs/
 │   ├── DIRISA_Student_Challenge_Brief_2026_FINAL 1.pdf
-│   ├── Proposed_Solution.md                   # Final data-informed solution text
-│   ├── Proposed_Solution.pdf                  # Final 5-page formatted solution document
-│   ├── problem_understanding.md               # Verified business & data understanding
-│   └── README.md                              # Living progress & architecture log
+│   ├── Proposed_Solution.md
+│   ├── Proposed_Solution.pdf
+│   ├── problem_understanding.md
+│   └── README.md
 ├── Data/
-│   ├── Raw/                                   # Read-only collected & provided datasets (38 files)
-│   ├── Clean/                                 # Cleaned tables (40 CSVs) & engineered Features/ (6 CSVs)
-│   └── Merged/                                # 34 verified empirical & reference CSVs for EDA
-├── Notebooks/                                 # End-to-end documented notebooks (Stages 01–05)
-│   ├── 01_data_collection and cleaning/       # Collection and Cleaning1, 2, 3 (.ipynb)
-│   ├── 02_Exploratory Data Analysis/          # Student_Voice_Comprehensive_EDA.ipynb (all 34 Merged CSVs)
-│   ├── 03_feature_engineering/                # Student_Voice_Feature_Engineering.ipynb
-│   ├── 04_modeling/                           # Student_Voice_Modeling.ipynb
-│   └── 05_model_evaluation/                   # Student_Voice_Model_Evaluation.ipynb
-├── Models/                                    # Saved pipelines, scorecard config & evaluation_summary.json
-├── App/                                       # Deployed dashboard application (Stage 6)
-├── Monitoring/                                # Drift & retraining monitoring logs
+│   ├── Raw/
+│   ├── Clean/
+│   └── Merged/
+├── Notebooks/
+│   ├── 01_data_collection and cleaning/
+│   ├── 02_Exploratory Data Analysis/
+│   ├── 03_feature_engineering/
+│   ├── 04_modeling/
+│   └── 05_model_evaluation/
+├── Models/
+├── App/
+├── Monitoring/
 └── requirements.txt
 ```
 
----
+### Folder Guide
 
-## End-to-End Data & Modeling Pipeline
-
-1. **Collection & Cleaning (`01_data_collection and cleaning/`):** Scraped/parsed parliamentary (Q1021, PMG Sasria May 2026), DHET, NSFAS, SCAD (`2000–2017`), #FeesMustFall Commission, SAnews, EWN, and CWAO sources into `Data/Clean/`, preserving `Data/Raw/` read-only and quarantining synthetic simulation tables (`data_dictionary_clean.csv`).
-2. **Exploratory Data Analysis (`02_Exploratory Data Analysis/`):** Audited all `34` empirical tables in `Data/Merged/` across `120` university campuses (`26` universities) and `50` TVET colleges—establishing size-normalized risk (`Fort Hare R91.86/stu`, `Ehlanzeni R282.3/stu`), bimodal academic-calendar seasonality (`Feb–Mar 38.5%`, `Sep–Oct 46.2%`), `57.1%` funding/fee grievance dominance, and Sasria's `42.4%` (`R779.6m`) non-CAT exposure to student protests.
-3. **Feature Engineering (`03_feature_engineering/`):** Built `Data/Clean/Features/` enforcing zero intake/temporal leakage: Laplace-smoothed calendar weights (`12` months), unified `170`-site priors, `46,658` clean intake triage records + `39` real texts, and `20,887` consecutive campus-months (`29` normalized ratios, live backlog metrics, missingness flags, and rolling momentum).
-4. **Modeling & Evaluation (`04_modeling/` & `05_model_evaluation/`):** Trained, calibrated, and audited both models for fairness across all `9` provinces, `3` university types, and `3` campus settings (`Models/`).
-
----
-
-## Model Evaluation Summary
-
-| Model | Evaluation Scope | Key Verified Metrics | Deployment Role |
-| :--- | :--- | :--- | :--- |
-| **Query Classifier** (`TF-IDF + LogisticRegression` + `Rule-Lexicon Fallback <0.65`) | Sandbox Chrono (`n=11,723`) & Template-Disjoint `GroupKFold`; Zero-shot Real Corpus (`n=39`) | Sandbox: **100.0% Acc / Macro-F1**<br>Real Text (`n=39`): **62.4% Macro-F1** (Rule) / **61.3% Macro-F1** (`59.0%` Acc, Hybrid; flags `46.2%` for human review) | Orders handler queues with human confirmation; retrained once Northern Cape pilot student tickets arrive |
-| **Early-Warning Indicator** (`6-Driver Weighted Risk Scorecard 0–100`) | Out-of-Time Test (`2023–2026`, `n=4,431` campus-months; base rate `19.05%`) | **ROC-AUC = 0.766** \| **PR-AUC = 0.461** \| **Brier = 0.129**<br>(`High >=65`: **48.5%** damage risk in `16.7%` of months; `Med+High` catches **84.8%** of events) | Transparent Day-1 campus alert badges (`Low / Medium / High`) across Management dashboards |
-| **Early-Warning ML Companions** (`L2 LogisticReg` / `HistGradientBoosting`) | Out-of-Time Test (`2023–2026`, `n=4,431`) vs. Static Prior Baseline | `L2 LogisticReg`: **0.769 ROC-AUC / 0.470 PR-AUC**<br>`HistGB`: **0.767 ROC-AUC / 0.464 PR-AUC**<br>`Static Prior`: **0.572 ROC-AUC / 0.236 PR-AUC** | Calibrated probability companion & 2-month publication-lag check (`0.704` ROC-AUC) |
+- **Docs/** — Challenge brief, project documentation, problem understanding, and proposed solution.
+- **Data/Raw/** — Original collected and provided datasets.
+- **Data/Clean/** — Cleaned datasets and engineered features.
+- **Data/Merged/** — Combined datasets prepared for analysis.
+- **Notebooks/** — Notebooks covering data preparation, exploratory data analysis, feature engineering, modelling, and evaluation.
+- **Models/** — Saved models, risk scorecard configuration, and evaluation results.
+- **App/** — Streamlit application and supporting application logic.
+- **Monitoring/** — Logs used to monitor corrections, model performance, and potential retraining needs.
 
 ---
 
-## Working Rules
+## 5. Data and Modelling Workflow
 
-1. **Never overwrite `Data/Raw/`:** All collected/provided files remain untouched in `Data/Raw/`.
-2. **All cleaned and engineered datasets go to `Data/Clean/`** (and verified empirical merges to `Data/Merged/`).
-3. **Keep notebooks stage-aligned:** Follow stages `01` through `05` with documented code blocks and plain-English interpretations.
+The project follows five documented data and modelling stages:
+
+1. **Data Collection and Cleaning** — Gather relevant data from public and institutional sources and prepare it for analysis.
+2. **Exploratory Data Analysis** — Examine grievance patterns, protest trends, institutional characteristics, and infrastructure-damage risks.
+3. **Feature Engineering** — Prepare the variables required for grievance classification and early-warning modelling.
+4. **Modelling** — Develop the query classification and early-warning models.
+5. **Model Evaluation** — Assess model performance using separate evaluation data and compare alternative approaches.
+
+The Streamlit application brings these outputs together in a single platform for students, SRCs, handlers, and university management.
+
+---
+
+## 6. Run the Application Locally
+
+### Requirements
+
+- Python installed on your computer.
+- The project repository downloaded or cloned.
+- Dependencies listed in `requirements.txt`.
+
+### Installation
+
+Open a terminal in the project root directory and run:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Launch
+
+```bash
+streamlit run App/app.py
+```
+
+Streamlit will provide a local URL where you can open the application in your browser.
+
+---
+
+## 7. Project Working Principles
+
+1. **Protect original data:** Never overwrite files in `Data/Raw/`.
+2. **Keep data organised:** Store cleaned and engineered datasets in `Data/Clean/` and verified combined datasets in `Data/Merged/`.
+3. **Preserve the project structure:** Keep the existing folder names and stage numbering unchanged.
+4. **Prioritise transparency:** Make grievance handling, routing, and risk indicators understandable to users.
+5. **Keep humans involved:** Automated classifications support staff decisions rather than replacing human review.
+6. **Respect student rights:** Support lawful, peaceful protest and focus on resolving grievances before they escalate.
+7. **Evaluate responsibly:** Report model limitations alongside performance metrics and reassess results as new data becomes available.
+
+---
+
+## 8. Project Objective
+
+Student-Voice aims to help South African higher education institutions move from reactive grievance management towards earlier intervention, transparent resolution, and better-informed institutional risk management.
+
+By connecting students, SRCs, university management, and relevant resilience stakeholders through one platform, the project seeks to improve accountability, address student concerns sooner, and reduce avoidable disruption to learning and educational infrastructure.
