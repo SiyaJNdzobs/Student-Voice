@@ -470,8 +470,8 @@ def render_overview_page():
                 margin=dict(l=12, r=18, t=22, b=10),
                 plot_bgcolor="white",
                 paper_bgcolor="white",
-                xaxis=dict(tickmode="linear", dtick=2, range=[1999.5, 2026.5], gridcolor="#F1F5F9", title=""),
-                yaxis=dict(range=[-20, 930], tickprefix="R", ticksuffix="M", gridcolor="#F1F5F9", title=""),
+                xaxis=dict(tickmode="linear", dtick=2, range=[1999.5, 2026.5], gridcolor="#F1F5F9", title="Academic Year (2000–2026)"),
+                yaxis=dict(range=[-20, 930], tickprefix="R", ticksuffix="M", gridcolor="#F1F5F9", title="Direct Property Damage (ZAR Millions)"),
                 annotations=annotations,
                 showlegend=False,
             )
@@ -537,7 +537,8 @@ def render_overview_page():
                 margin=dict(l=10, r=10, t=38, b=10),
                 plot_bgcolor="white",
                 paper_bgcolor="white",
-                yaxis=dict(range=[0, 42], ticksuffix="%", gridcolor="#F1F5F9", title=""),
+                xaxis=dict(title="Calendar Month"),
+                yaxis=dict(range=[0, 42], ticksuffix="%", gridcolor="#F1F5F9", title="Share of Recorded Events (%)"),
                 legend=dict(orientation="h", yanchor="bottom", y=1.04, xanchor="right", x=1.0),
             )
             st.plotly_chart(fig2, use_container_width=True)
@@ -587,7 +588,7 @@ def render_overview_page():
                 plot_bgcolor="white",
                 paper_bgcolor="white",
                 xaxis=dict(range=[0, 8.2], gridcolor="#F1F5F9", title="Coded Demands / Incidents (n=21)"),
-                yaxis=dict(title=""),
+                yaxis=dict(title="Root Grievance Category"),
                 showlegend=False,
             )
             st.plotly_chart(fig3, use_container_width=True)
@@ -621,9 +622,8 @@ def render_overview_page():
     st.markdown(
         """
         <div class="sv-disclosure">
-            <strong>DISCLOSURE:</strong> This is an early-intervention and educational framework using de-identified data; it is <strong>NOT</strong> a student surveillance tool.
-            Protesting is a constitutional and fundamental student right; however, institutional infrastructure damage represents a direct, shared academic cost.
-            Every instance of property destruction diverts crucial funding from bursaries, accommodation, and essential learning facilities, compounding academic disruption.
+            <strong>DISCLOSURE &amp; MANDATE:</strong> Student Voice is an early-intervention, SLA-transparency, and educational framework using de-identified data; it is <strong>NOT</strong> a student surveillance tool and is <strong>NOT</strong> here to stop lawful student strikes.
+            When university staff or SRC responses delay and strikes threaten infrastructure damage, Student Voice opens an accountable window to resolve root causes early—while embedding <strong>Sasria insurance contingency</strong> in case protest destruction occurs.
         </div>
         <div class="sv-footer">
             Student Voice · Higher Education Stability &amp; Risk Platform · 2026 Deployment · Compliance with POPIA · Sasria Special Risk Insurance Reference Standards
@@ -1155,7 +1155,7 @@ def render_management_dashboard():
                     non_cat, x=non_cat["claim_amount_zar_not_inflated"] / 1e6, y="event",
                     color="is_student_protest", color_discrete_map={"yes": "#DC2626", "no": "#64748B"},
                     orientation="h",
-                    labels={"x": "Claim Amount (ZAR Millions)", "y": "", "is_student_protest": "Student Protest"},
+                    labels={"x": "Claim Amount (ZAR Millions)", "y": "Major Sasria Loss Event", "is_student_protest": "Student Protest"},
                     title="Top 10 Non-CAT Sasria Major Losses (1994–2025)",
                 )
                 fig_sas.update_layout(height=340, margin=dict(l=10, r=20, t=42, b=20))
@@ -1216,8 +1216,8 @@ def render_learn_hub():
     st.markdown(
         """
         <div class="sv-firewall">
-            <strong>Know Your Pathways &amp; Rights:</strong> Student Voice supports peaceful, lawful protest.
-            Clear SLA timelines and transparent tracking prevent small administrative delays from escalating into costly academic disruption.
+            <strong>Constitutional Mandate &amp; Early-Intervention Charter:</strong> Student Voice is <strong>not</strong> built to stop or suppress lawful strikes.
+            It opens an accountable SLA window when staff or SRC responses delay—preventing avoidable escalation—and provides institutional insurance contingency through <strong>Sasria</strong> in case protest destruction occurs.
         </div>
         """,
         unsafe_allow_html=True,
@@ -1242,13 +1242,24 @@ def render_learn_hub():
             st.markdown("#### Six-Stage Escalation Ladder vs. OECD/EU-VRi")
             st.dataframe(learn_data["ladder"][["framework", "stage_order", "stage_name", "definition"]], use_container_width=True, hide_index=True)
 
+    with st.container(border=True):
+        st.markdown("#### Policies & Governance Responsibilities for All Concerned Parties")
+        policy_rows = [
+            {"Concerned Party": "Students & Petitioners", "Mandate, Policy & Accountability Commitment": "Peaceful protest right fully protected (zero surveillance). Receive immediate ticket ID, SLA deadline, named SRC & Management contacts, and right to contest AI routing."},
+            {"Concerned Party": "SRC Representatives", "Mandate, Policy & Accountability Commitment": "Shared transparent view of Stage 2–3 collective petitions & overdue >=7d cases; confirms uncertain routes (<65% confidence) without silent gatekeeping."},
+            {"Concerned Party": "University & TVET Staff / Management", "Mandate, Policy & Accountability Commitment": "Bound by 2–4 working-day SLA targets and executive escalation if overdue; acts on Medium/High scorecard alerts via support intervention—never punitive suppression."},
+            {"Concerned Party": "External Agencies (NSFAS / DHET)", "Mandate, Policy & Accountability Commitment": "Explicitly flagged on systemic funding/tuition delays (e.g., 2026 >R9.5B NSFAS arrears / >R20B shortfall) so external bottlenecks are tracked openly."},
+            {"Concerned Party": "Sasria & Institutional Risk Offices", "Mandate, Policy & Accountability Commitment": "Strictly firewalled behind POPIA isolation (zero student records exposed); safeguards institutional special-risk cover & recovery contingency if damage happens."},
+        ]
+        st.dataframe(pd.DataFrame(policy_rows), use_container_width=True, hide_index=True)
+
     with c_l2:
         with st.container(border=True):
             fmf_zar = learn_data["fmf_consequences"][learn_data["fmf_consequences"]["unit"] == "ZAR"].copy()
             fmf_top = fmf_zar.sort_values("value", ascending=True).tail(7)
             fig_fmf = px.bar(
                 fmf_top, x=fmf_top["value"] / 1e9, y=fmf_top["measure"].str.slice(0, 44),
-                orientation="h", labels={"x": "ZAR Billions", "y": ""},
+                orientation="h", labels={"x": "ZAR Billions", "y": "Macro Cost / Allocation Measure"},
                 title="Verified #FeesMustFall Macro Costs (Commission Report)",
                 color_discrete_sequence=["#2563EB"],
             )
@@ -1258,7 +1269,7 @@ def render_learn_hub():
             vandal = learn_data["vandalism_2020_21"].groupby("institution", as_index=False)["repair_cost_zar"].sum().sort_values("repair_cost_zar", ascending=True)
             fig_van = px.bar(
                 vandal, x=vandal["repair_cost_zar"] / 1e6, y="institution", orientation="h",
-                labels={"x": "Repair Cost (ZAR Millions)", "y": ""},
+                labels={"x": "Repair Cost (ZAR Millions)", "y": "South African University"},
                 title="2020–2021 Ministry Vandalism Repairs (Total = R32.79m)",
                 color_discrete_sequence=["#D97706"],
             )

@@ -65,7 +65,28 @@ The Streamlit web application serves four connected stakeholder workspaces from 
 
 ---
 
-## 3. Pilot and Rollout
+## Mandate, Constitutional Stance & Insurance Contingency
+
+* **We are NOT here to stop or suppress strikes:** Protesting is a protected constitutional right in South Africa. Student-Voice never surveils activists, scores protest participation as misconduct, or feeds complaints to campus security.
+* **Opening a Window of Transparent Accountability:** Campus disruptions frequently escalate when **university staff, management, or SRCs delay responses** until frustration boils over. Student-Voice opens a structured **early-intervention window** before Stage 6 destruction—attaching clear ticket numbers, SLA deadlines (`2–4 working days`), named SRC/Management owners, and automated `>=7-day` overdue flags so delays are visible and accountable.
+* **Contingency via Insurance Through Sasria:** In case protests still occur and result in infrastructure or property destruction, Student-Voice embeds the **Core Sasria Resilience Hub** directly into institutional governance so universities and TVET colleges monitor asset cover ratios, special-risk exposure (`42.4%` of Sasria's non-CAT major losses), and claims readiness under strict POPIA isolation from student records.
+
+---
+
+## 3. Policy & Accountability Framework for All Concerned Parties
+
+| Concerned Party | Governing Policy, Rights & Accountability Rules |
+| :--- | :--- |
+| **Students & Collective Petitioners** | Protected right to peaceful, lawful protest; private query or collective petition intake (`Stage 1–3`) without intimidation; receives immediate ticket confirmation with response duration, named SRC & Management owners, and the right to contest automated triage classifications. |
+| **Student Representative Council (SRC)** | Co-stewards open petitions and overdue `>=7-day` items with shared visibility alongside Management; prohibited from silently stalling or gatekeeping grievances; reviews flagged classifications (`conf < 0.65`). |
+| **University & TVET Staff / Management** | Bound by transparent SLA turnaround windows (`2–4 working days` per category) and executive escalation when tickets go overdue; uses the `6-Driver Early-Warning Scorecard` strictly for proactive administrative support (`Medium/High` triggers 48h joint desk action), never punitive suppression. |
+| **External Agencies (`NSFAS`, `DHET`, Municipalities)** | Explicitly tagged (`external_agency_hint`) on all funding, tuition-arrears, and utility bottlenecks (e.g., `2026` NSFAS `>R9.5B` tuition arrears / `>R20B` shortfall) so systemic delays trigger joint external-agency escalation rather than being hidden behind campus-staff blame. |
+| **Sasria & Institutional Risk Offices** | Operates strictly behind an **Institution-Only Privacy Firewall**: **zero student names, grievance texts, or petition lists** ever reach Sasria, brokers, or insurers. Provides proactive contingency assurance and post-incident property recovery readiness if unrest damages campus infrastructure. |
+| **Data, POPIA & AI Oversight** | Minimal de-identified storage; strict separation of quarantined synthetic sandbox data from empirical records (`Data/Merged/`); handler corrections logged in `Monitoring/` before scheduled retraining; humans retain final authority over every ticket and alert. |
+
+---
+
+## 4. Pilot and Rollout
 
 We propose a three-year Northern Cape pilot across Sol Plaatje University (`3` campuses), `UNISA Kimberley`, and `Northern Cape Urban` and `Northern Cape Rural` TVET colleges:
 * **Year 1 (Onboarding & Calibration):** Load campus hierarchies, standard query categories, signature thresholds, and SLAs with Student Affairs and SRCs; collect Northern Cape student/staff/SRC Microsoft Forms responses to calibrate `Query-Level` NLP weights and Northern Cape regional thresholds (`0.676` baseline AUC in provincial subgroup audit).
@@ -74,7 +95,7 @@ We propose a three-year Northern Cape pilot across Sol Plaatje University (`3` c
 
 ---
 
-## 4. Data and Understanding of the Submission
+## 5. Data and Understanding of the Submission
 
 While the challenge starter context emphasized 2015–2017, our `2000–2026` empirical audit (`38` raw files, `40` cleaned files, `34` merged analytical datasets) revealed three critical data realities that shaped our final design:
 1. **Era-segmented historical continuity:** `SCAD` (`531` national events, `13` education candidates) terminates in `2017`, leaving a `2018–2024` longitudinal gap bridged by targeted snapshots (`2020–2021` vandalism repairs, `2024` labour disputes, `2013–2026` Sasria ratios) and coded cases (`n=6`). Consequently, historical public data calibrates seasonality, normalization, and domain priors rather than training a black-box protest predictor directly.

@@ -67,7 +67,7 @@ Saved production artifacts in `Models/` (`query_category_pipeline.joblib`, `quer
 1. **Clarify Data Scope:** Explicitly describe `2000–2026` as an *era-segmented multi-source evidence base* (`SCAD` ends 2017) paired with a *quarantined synthetic simulation sandbox* for pipeline stress-testing until Northern Cape pilot data arrives.
 2. **Deploy Transparent Hybrid Models First:** Use the **6-Driver Weighted Risk Scorecard (`0–100` $\rightarrow$ `Low/Medium/High`)** on the Management Dashboard (nearly identical accuracy to Gradient Boosting with full stakeholder explainability) and **Lexicon + TF-IDF Hybrid (`conf < 0.65` review flag)** inside Ticket Triage.
 3. **Campus-Level + External Dependency Routing:** Model and display risk across all **170 verified sites** (`120` university campuses + `50` TVET colleges), with explicit **External Agency Tags (`NSFAS`, `DHET`, `Municipality`)** alongside internal handler + deputy SLAs.
-4. **Learn Hub & Institution-Only Sasria Hub:** Keep the Learn Hub grounded in verified source-cited figures (`Reported_Damage_Estimates_Registry.csv`, `SASRIA_Event_Loss_History.csv`) while keeping the Sasria Hub strictly isolated from grievance data.
+4. **Learn Hub, Concerned-Party Policies & Core Sasria Contingency:** Clearly establish that Student-Voice is **not** built to stop lawful strikes; instead, it opens a transparent staff/SRC SLA accountability window to avoid avoidable escalation, defines clear governance policies for all concerned parties (**Students, SRC, Staff/Management, NSFAS/DHET, Sasria**), and keeps the firewalled **Sasria Resilience Hub** ready as insurance contingency if infrastructure destruction still occurs.
 
 ---
 
