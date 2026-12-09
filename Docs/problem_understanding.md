@@ -1,26 +1,36 @@
-# 1. Business / Problem Understanding
+# 1. Business & Data Understanding
 
-**Project:** Student-Voice — *Transparent grievance-to-resolution dashboards for South African higher education institutions.*  
-**Challenge:** DIRISA Student Datathon Challenge 2026 (*Understanding Student Protest Dynamics in South Africa*) — see [`DIRISA_Student_Challenge_Brief_2026_FINAL 1.pdf`](./DIRISA_Student_Challenge_Brief_2026_FINAL%201.pdf).
+**Project:** Student-Voice — *Transparent grievance-to-resolution, early-warning, and risk-education platform for South African higher education institutions.*  
+**Challenge:** DIRISA Student Datathon Challenge 2026 (*Understanding Student Protest Dynamics in South Africa*) — rooted in [`DIRISA_Student_Challenge_Brief_2026_FINAL 1.pdf`](./DIRISA_Student_Challenge_Brief_2026_FINAL%201.pdf).  
+**Team:** OptiMinds | Sol Plaatje University
 
-## Challenge Scope & Objectives
+---
 
-- **Geographical Scope:** Strictly the Republic of South Africa (historical and contemporary higher education protest contexts).
-- **Compulsory Objectives:**
-  1. **Causes and Patterns:** Identify factors contributing to protests escalating into property destruction, and why some universities experience more frequent or severe losses than others.
-  2. **Stakeholder Collaboration:** Explore how students, SRCs, university management, and Sasria can collaboratively identify and mitigate risks without undermining students' right to peaceful protest.
-- **Optional Objectives (choose 1 per category):**
-  3. **Prevention OR Early Intervention:** Practical measures to address student grievances, prevent escalation, and minimize property damage.
-  4. **Education OR Awareness:** Educating students on responsible protesting and the financial, academic, and social consequences of property destruction.
+## Challenge Scope & Opted Objectives
 
-## Raw Data Inventory (`Data/Raw/`)
+* **Geographical & Institutional Scope:** Strictly the Republic of South Africa (`2000–2026` historical and contemporary higher-education context covering `26` public universities / `120` campuses and `50` public TVET colleges).
+* **Compulsory Objectives:**
+  1. **Causes and Patterns:** Identify triggers behind protest escalation into property damage (notably NSFAS payment delays, fee/debt exclusion, and unacknowledged grievances) and explain why per-student losses vary across institutions.
+  2. **Stakeholder Collaboration:** Connect students, SRCs, university/TVET management, and **Sasria** (as a core stakeholder pillar) to mitigate risk without undermining students' constitutional right to lawful, peaceful protest.
+* **Opted Challenge Pillars:**
+  3. **Early Intervention:** Transparent ticketing workflows, SLA escalation rules, external-agency tagging (`NSFAS`/`DHET`), and an interpretable campus Early-Warning Risk Scorecard (`Low / Medium / High`).
+  4. **Education:** A dedicated **Learn Hub** explaining grievance channels, expected timelines, peaceful protest protections, and the verified financial/academic consequences of property damage.
 
-All 24 raw CSV files in `Data/Raw/` must remain **read-only**. Cleaned and joined outputs should be written to `Data/Clean/`.
+---
 
-- **Master Dictionary:** `00_data_dictionary.csv`
-- **SCAD South Africa:** `SCAD_OPs_South_Africa.csv`, `SCAD_South_Africa_Data_Dictionary.csv`, `SCAD_South_Africa_Education_Candidates.csv`, `SCAD_South_Africa_Events.csv`
-- **Curated Incident Provenance:** `text_Data_Prov.csv`
-- **DHET Enrolment & NSFAS:** `public_hei_enrolment_2014_by_institution.csv`, `public_hei_first_time_undergraduates_2009_2014.csv`, `public_tvet_colleges_enrolment_2014_by_college.csv`, `nsfas_loans_bursaries_2011_2014.csv`
-- **Damage, Repair & Cross-Source Registry:** `university_protest_damage_by_institution_2005_2014.csv`, `university_protest_damage_by_year_2005_2014.csv`, `tvet_protest_damage_by_college_1994_2014.csv`, `tvet_protest_damage_by_year_1994_2014.csv`, `derived_university_damage_per_student_2005_2014.csv`, `university_vandalism_repair_costs_2020_2021.csv`, `reported_damage_estimates_cross_source_registry.csv`
-- **#FeesMustFall & Grievances:** `fmf_protest_timeline_2015_2016.csv`, `fmf_financial_and_policy_consequences_2015_2017.csv`, `student_grievances_and_demands_2015_2016.csv`
-- **Sasria & Escalation Context:** `sasria_event_loss_history_1994_2025.csv`, `sasria_loss_ratio_history_2013_2026.csv`, `escalation_ladder_reference_and_mapping.csv`, `university_related_labour_disputes_2024.csv`
+## Verified Data Pipeline & Actual Inventory
+
+All `38` files in `Data/Raw/` remain strictly **read-only**. Cleaned datasets (`40` CSVs) and engineered feature matrices (`Data/Clean/Features/`) live in `Data/Clean/`, while **`34` verified empirical and reference CSVs** sit in `Data/Merged/` (passing `8/8` checks in `Final_Merged_Data_Verification.csv`):
+
+* **Conflict, Protest & Qualitative Evidence (`Data/Merged/`):**
+  * `SCAD_Master_Events_OPs.csv` (`531` unique SA events `2000–2017`; `13` screened education candidates; `17` discrepancy checks logged in `SCAD_Events_OPs_Discrepancy_Register.csv`), plus source/dictionary audit tables.
+  * `#FeesMustFall` Inquiry (`2015–2017`): `FMF_Protest_Timeline_2015_2016.csv` (`14`), `FMF_Financial_Policy_Consequences_2015_2017.csv` (`19`), `FMF_Student_Grievances_Demands_2015_2016.csv` (`14`).
+  * Contemporary & Institutional Evidence: `Text_Prov_Incident_Evidence.csv` (`6` coded cases `2015–2026`), `EWN_CPUT_Incident_Evidence.csv` (`2026`), `SANews_Institutional_Damage_Evidence.csv` (`23`), `SANews_Qualitative_Evidence.csv` (`10`), `University_Labour_Disputes_2024.csv` (`4` CWAO disputes).
+* **Enrolment, Institutional Footprints & NSFAS Context (`Data/Merged/`):**
+  * `University_Institutional_Context.csv` (`25` universities: 2014 headcount + Q1021 2005–2014 damage + ZAR/student), `University_Campus_Reference.csv` (`120` verified campuses across `26` universities), `University_First_Time_Undergraduates.csv` (`150` institution-year records `2009–2014`).
+  * `TVET_Institutional_Context.csv` (`50` TVET colleges: 2014 enrolment `702,383` + Q1021 1994–2014 damage `R9.33M`, preserving `Tshwane North` as `NaN`), `TVET_College_Enrolment_2014.csv`, `NSFAS_Loans_Bursaries_2011_2014.csv` (`4` yrs: `R5.68bn` $\rightarrow$ `R8.96bn`).
+* **Damage Registries & Sasria Special-Risk Insurance (`Data/Merged/`):**
+  * `University_Annual_Damage_2005_2014.csv`, `TVET_Annual_Damage_2000_2014.csv`, `University_Vandalism_Repair_Costs.csv` (`2020–2021`, `R32.79M`), `Reported_Damage_Estimates_Registry.csv` (`12` cross-source comparisons).
+  * `SASRIA_Event_Loss_History.csv` (`25` major events `1994–2025`), `SASRIA_Higher_Education_Claims.csv` (`3` student-protest waves = `R779.6M`, `42.4%` of non-CAT losses), `SASRIA_Annual_Loss_Ratios.csv` (`2013–2026`), `SASRIA_Source_Information.csv`, and `escalation_ladder_reference_and_mapping_2000_2026.csv`.
+* **Quarantined Prototype Sandbox (`Data/Clean/` only, excluded from `Data/Merged/`):**
+  * `university_operations_clean.csv`, `student_grievances_clean.csv`, `protest_incidents_clean.csv`, and `sasria_claims_clean.csv` (`data_dictionary_clean.csv`) are explicitly marked *synthetic simulation data* and reserved solely—after leakage-safe cleaning into `Data/Clean/Features/`—for pipeline and UI stress testing until Northern Cape pilot records arrive.
