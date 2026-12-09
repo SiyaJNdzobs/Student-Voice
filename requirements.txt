@@ -1,9 +1,10 @@
 pandas
 numpy
-scikit-learn
+scikit-learn==1.6.1
+joblib
 matplotlib
 seaborn
 plotly
 jupyter
 ipykernel
-streamlit
+streamlit>=1.40.0
