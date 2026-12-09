@@ -511,7 +511,7 @@ def render_overview_page():
             <div class="sv-kpi-card">
                 <div class="sv-kpi-val">57.1%</div>
                 <div class="sv-kpi-title">External Bottleneck &amp; Fee Share</div>
-                <div class="sv-kpi-desc">57.1% of coded demands &amp; incidents stem from Funding/NSFAS delays (28.6%) and Fee/Debt disputes (28.6%)—requiring cross-agency tracking.</div>
+                <div class="sv-kpi-desc">57.1% of coded incidents stem from Funding/NSFAS delays (28.6%) &amp; Fee/Debt disputes (28.6%). In 2026, over R9.5bn in unpaid NSFAS tuition fees and a &gt;R20bn shortfall force delayed final institutional payments—requiring explicit external-agency tracking.</div>
             </div>
             <div class="sv-kpi-card">
                 <div class="sv-kpi-val">{eval_summary['model_2_early_warning']['scorecard_roc_auc']:.3f} ROC-AUC</div>

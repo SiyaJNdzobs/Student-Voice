@@ -129,7 +129,7 @@ When students have urgent concerns—like delayed NSFAS allowances, historic fee
 
 **Student Voice** gives students, SRCs, university/TVET management, and Sasria one shared, transparent workspace built on two challenge pillars (**Early Intervention** and **Education**), while fully protecting students' constitutional right to lawful, peaceful protest:
 
-1. **Public Overview (`Landing Page`):** Shows the real `2000–2026` history of campus infrastructure damage across South Africa, when protests happen during the academic year (`Feb–Mar` registration and `Sep–Oct` pre-exam periods), and the main causes behind them (`57.1%` come from funding/NSFAS delays and fee/debt disputes).
+1. **Public Overview (`Landing Page`):** Shows the real `2000–2026` history of campus infrastructure damage across South Africa, when protests happen during the academic year (`Feb–Mar` registration and `Sep–Oct` pre-exam periods), and the main causes behind them (`57.1%` come from funding/NSFAS delays and fee/debt disputes—a critical blind spot in **2026** as NSFAS owes public universities over `R9.5 billion` in unpaid tuition fees amid a `>R20 billion` budget shortfall that forces delayed final payments to campuses).
 2. **Student Portal (Northern Cape Pilot):** Students across Sol Plaatje University, Northern Cape Urban TVET College, Northern Cape Rural TVET College, and UNISA Kimberley can submit a private query or start/sign a group petition. Submitting gives an immediate **Confirmation Receipt** with a ticket number, exact response SLA deadline, named SRC portfolio officer, and School Management deputy—plus an interactive status tracker.
 3. **SRC & Handler Queue (Northern Cape Pilot):** Orders open Northern Cape tickets by urgency and days unanswered (automatically flagging overdue issues ≥7 days old) so SRCs and Student Affairs resolve bottlenecks early and log any category corrections.
 4. **Management Early-Warning Dashboard & Core Sasria Resilience Hub:** Shows each pilot campus's **Low / Medium / High** Escalation Pressure score (`0–100`) driven by live ticket backlogs, funding delays, exclusions, and calendar timing—helping management act early. It also includes an isolated **Sasria Resilience Hub** for institutional risk offices to review special-risk exposure and cover readiness (**student grievance details never reach Sasria, insurers, or campus security**).
@@ -169,7 +169,7 @@ Student-Voice/
 │   ├── Raw/              # Original source datasets (read-only, 38 files)
 │   ├── Clean/            # Cleaned tables (40 CSVs) & engineered Features/ (6 CSVs)
 │   └── Merged/           # 34 verified empirical & reference CSVs used in EDA
-├── Docs/                 # Challenge brief, Proposed_Solution (.md/.pdf), living README & data notes
+├── Docs/                 # Challenge brief, Proposed_Solution (.md/.pdf), problem_understanding.md, TEST_CASES.md & living README
 ├── Models/               # Saved classification & early-warning pipelines + evaluation_summary.json
 ├── Monitoring/           # Handler correction logs & model drift audit utilities
 ├── Notebooks/            # Step-by-step documented notebooks (Stages 01 to 05)

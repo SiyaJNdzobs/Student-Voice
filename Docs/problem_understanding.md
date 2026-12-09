@@ -10,7 +10,7 @@
 
 * **Geographical & Institutional Scope:** Strictly the Republic of South Africa (`2000–2026` historical and contemporary higher-education context covering `26` public universities / `120` campuses and `50` public TVET colleges).
 * **Compulsory Objectives:**
-  1. **Causes and Patterns:** Identify triggers behind protest escalation into property damage (notably NSFAS payment delays, fee/debt exclusion, and unacknowledged grievances) and explain why per-student losses vary across institutions.
+  1. **Causes and Patterns:** Identify triggers behind protest escalation into property damage (notably NSFAS payment delays, fee/debt exclusion, and unacknowledged grievances) and explain why per-student losses vary across institutions. In **2026**, systemic funding pressure has intensified acutely: NSFAS owes South African public universities over **`R9.5 billion`** in outstanding 2026 tuition fees while facing an overall budget shortfall exceeding **`R20 billion`** without National Treasury bailouts, forcing delayed final institutional payments. Because these bottlenecks sit outside individual campuses, **Student-Voice** explicitly separates **External Agency (`NSFAS` / `DHET`)** dependencies from internal campus responsiveness.
   2. **Stakeholder Collaboration:** Connect students, SRCs, university/TVET management, and **Sasria** (as a core stakeholder pillar) to mitigate risk without undermining students' constitutional right to lawful, peaceful protest.
 * **Opted Challenge Pillars:**
   3. **Early Intervention:** Transparent ticketing workflows, SLA escalation rules, external-agency tagging (`NSFAS`/`DHET`), and an interpretable campus Early-Warning Risk Scorecard (`Low / Medium / High`).
