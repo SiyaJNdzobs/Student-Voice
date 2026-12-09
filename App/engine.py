@@ -7,7 +7,6 @@ Enforces strict isolation between student grievance records and the Sasria Resil
 
 from datetime import datetime, timedelta
 from email.message import EmailMessage
-import hmac
 import json
 import os
 from pathlib import Path
@@ -30,29 +29,9 @@ APP_DATA_DIR.mkdir(parents=True, exist_ok=True)
 TICKETS_PATH = APP_DATA_DIR / "pilot_tickets.json"
 REVIEWS_PATH = APP_DATA_DIR / "platform_reviews.json"
 REVIEWS_CSV_PATH = APP_DATA_DIR / "platform_reviews.csv"
-ONBOARDED_PATH = APP_DATA_DIR / "signed_up_institutions.json"
 REVIEW_RECIPIENT_EMAIL = "siyajndzobs@gmail.com"
 
 NORTHERN_CAPE_PILOT_SITE_IDS = {"CAM_026", "CAM_040", "CAM_049", "CAM_092", "TVET_031", "TVET_032"}
-
-ADMIN_ACCOUNTS = {
-    "Des": "Machuene Des Rakobela",
-    "Siya": "Siyabonga José Ndzobondzobo",
-    "Hlogi": "Lehlogonolo Mothibi",
-    "Sima": "Simamkele Jokose",
-}
-
-SA_PROVINCES = [
-    "Northern Cape",
-    "Eastern Cape",
-    "Free State",
-    "Gauteng",
-    "KwaZulu-Natal",
-    "Limpopo",
-    "Mpumalanga",
-    "North West",
-    "Western Cape",
-]
 
 DEPARTMENT_ROUTING = {
     "Funding": (
@@ -669,13 +648,12 @@ def build_campus_scorecard_table(
     tickets_df: pd.DataFrame,
     selected_month: int,
     operational_overrides: dict[str, dict[str, float]] | None = None,
-    site_catalog: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """
-    Compute live Early-Warning Scorecard (0-100) for verified & onboarded sites,
+    Compute live Early-Warning Scorecard (0-100) for all 170 verified sites,
     combining institutional priors, calendar stress, and live open ticket pressure.
     """
-    priors = site_catalog.copy() if site_catalog is not None else artifacts["inst_priors"].copy()
+    priors = artifacts["inst_priors"].copy()
     cal_df = artifacts["cal_weights"]
     cal_weight = float(cal_df.loc[cal_df["month"] == selected_month, "calendar_stress_weight"].iloc[0])
     scorecard_cfg = artifacts["scorecard_cfg"]
@@ -801,131 +779,3 @@ def get_sasria_hub_view(artifacts: dict[str, Any]) -> dict[str, Any]:
             ["site_id", "institution_name", "campus_or_site_name", "sector", "province", "hist_damage_per_student_zar", "is_unreported_or_zero_caution"]
         ].copy(),
     }
-
-
-def authenticate_admin(username: str, password: str) -> dict[str, Any]:
-    """Validate authorized Team OptiMinds platform administrator credentials."""
-    uname = str(username or "").strip()
-    pw = str(password or "")
-    canonical = next((k for k in ADMIN_ACCOUNTS if k.lower() == uname.lower()), None)
-    if canonical and hmac.compare_digest(pw.encode("utf-8"), b"OptiMinds2026"):
-        return {
-            "authenticated": True,
-            "username": canonical,
-            "full_name": ADMIN_ACCOUNTS[canonical],
-            "role": "Platform Scaling Administrator (Team OptiMinds)",
-        }
-    return {"authenticated": False, "username": uname}
-
-
-def load_signed_up_institutions(artifacts: dict[str, Any]) -> pd.DataFrame:
-    """
-    Load currently signed-up / onboarded pilot and scaling institutions.
-    Defaults on first run strictly to the 6 Northern Cape Pilot sites.
-    """
-    if not ONBOARDED_PATH.exists():
-        priors = artifacts["inst_priors"]
-        nc_df = priors[priors["site_id"].isin(NORTHERN_CAPE_PILOT_SITE_IDS)].copy()
-        records = []
-        for _, r in nc_df.iterrows():
-            records.append({
-                "site_id": str(r["site_id"]),
-                "institution_name": str(r["institution_name"]),
-                "campus_or_site_name": str(r["campus_or_site_name"]),
-                "sector": str(r["sector"]),
-                "province": "Northern Cape",
-                "enrolment_2014": float(r["enrolment_2014"]) if pd.notna(r["enrolment_2014"]) else 5000.0,
-                "rollout_stage": "Active Pilot (Phase 1 — Northern Cape)",
-                "src_lead": "SRC Campus Liaison Desk",
-                "mgmt_lead": "Deputy Director: Student Affairs & Operations",
-                "onboarded_by": "System Pilot Baseline",
-                "onboarded_date": "2026-02-01",
-                "is_core_pilot": True,
-            })
-        ONBOARDED_PATH.write_text(json.dumps(records, indent=2), encoding="utf-8")
-        return pd.DataFrame(records)
-
-    records = json.loads(ONBOARDED_PATH.read_text(encoding="utf-8"))
-    return pd.DataFrame(records)
-
-
-def save_signed_up_institutions(df: pd.DataFrame) -> None:
-    """Persist signed-up institution onboarding registry cleanly."""
-    ONBOARDED_PATH.write_text(json.dumps(df.to_dict(orient="records"), indent=2), encoding="utf-8")
-
-
-def add_signed_up_institutions(
-    new_entries: list[dict[str, Any]],
-    onboarded_by: str,
-) -> tuple[pd.DataFrame, int]:
-    """Append newly onboarded provincial institutions cleanly without duplicate site_ids."""
-    cur_df = pd.DataFrame(json.loads(ONBOARDED_PATH.read_text(encoding="utf-8"))) if ONBOARDED_PATH.exists() else pd.DataFrame()
-    existing_ids = set(cur_df["site_id"].astype(str).tolist()) if len(cur_df) > 0 else set()
-    added = 0
-    rows_to_add = []
-    today = datetime.now().strftime("%Y-%m-%d")
-
-    for item in new_entries:
-        sid = str(item["site_id"])
-        if sid in existing_ids:
-            continue
-        existing_ids.add(sid)
-        rows_to_add.append({
-            "site_id": sid,
-            "institution_name": str(item["institution_name"]).strip(),
-            "campus_or_site_name": str(item["campus_or_site_name"]).strip(),
-            "sector": str(item.get("sector", "University")).strip(),
-            "province": str(item["province"]).strip(),
-            "enrolment_2014": float(item.get("enrolment_2014", 5000.0)),
-            "rollout_stage": str(item.get("rollout_stage", "Scaled Provincial Onboarding")).strip(),
-            "src_lead": str(item.get("src_lead", "SRC Provincial Liaison Officer")).strip(),
-            "mgmt_lead": str(item.get("mgmt_lead", "Director: Student Affairs")).strip(),
-            "onboarded_by": onboarded_by,
-            "onboarded_date": today,
-            "is_core_pilot": False,
-        })
-        added += 1
-
-    updated = pd.concat([cur_df, pd.DataFrame(rows_to_add)], ignore_index=True) if rows_to_add else cur_df
-    if len(updated) > 0:
-        save_signed_up_institutions(updated)
-    return updated, added
-
-
-def remove_signed_up_institution(site_id: str) -> tuple[pd.DataFrame, bool]:
-    """Offboard a non-core scaled institution cleanly."""
-    cur_df = pd.DataFrame(json.loads(ONBOARDED_PATH.read_text(encoding="utf-8")))
-    row = cur_df[cur_df["site_id"] == site_id]
-    if len(row) == 0 or bool(row.iloc[0].get("is_core_pilot", False)):
-        return cur_df, False
-    updated = cur_df[cur_df["site_id"] != site_id].reset_index(drop=True)
-    save_signed_up_institutions(updated)
-    return updated, True
-
-
-def get_effective_site_catalog(artifacts: dict[str, Any], onboarded_df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Combine baseline 170-site priors with any custom provincial sites added via the Admin Scaling Console
-    so downstream Student Portal and Management Scorecard always find every onboarded site_id.
-    """
-    priors = artifacts["inst_priors"].copy()
-    missing = onboarded_df[~onboarded_df["site_id"].isin(priors["site_id"])].copy()
-    if len(missing) == 0:
-        return priors
-
-    extra_rows = []
-    for _, r in missing.iterrows():
-        extra_rows.append({
-            "site_id": r["site_id"],
-            "institution_name": r["institution_name"],
-            "campus_or_site_name": r["campus_or_site_name"],
-            "sector": r["sector"],
-            "province": r["province"],
-            "enrolment_2014": float(r.get("enrolment_2014", 5000.0)),
-            "enrolment_size_log": float(np.log1p(max(float(r.get("enrolment_2014", 5000.0)), 1.0))),
-            "hist_damage_per_student_zar": 0.0,
-            "hist_vulnerability_tier": "Baseline (Newly Onboarded)",
-            "is_unreported_or_zero_caution": True,
-            "is_pilot_northern_cape": (str(r["province"]) == "Northern Cape"),
-        })
-    return pd.concat([priors, pd.DataFrame(extra_rows)], ignore_index=True)

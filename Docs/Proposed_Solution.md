@@ -96,7 +96,7 @@ While the challenge starter context emphasized 2015–2017, our `2000–2026` em
 [9] “Rhodes University students protest over fees protocol,” *SABC News*.  
 [10] I. Nkadimeng, “Universities and TVETs owe NSFAS R11.94bn, says Nkabane,” *TimesLIVE*, Jun. 9, 2025.  
 [11] Sasria SOC Limited, “Corporate Plan 2024/25” and PMG Select Committee Presentation, May 2026.  
-[12] Sasria, “Cover for tertiary institutions.” Available: https://sasria.co.za/?p=169  
+[12] Sasria, “Cover for tertiary institutions.” Available: https://sasria.co.za/our-offerings/tertiary-institutions/  
 [13] DIRISA, “DIRISA Student Datathon Challenge 2026: Student Challenge Brief,” CSIR, Pretoria, 2026.  
 [14] University of the Free State, “2025 SASSE National Report launched,” Oct. 9, 2025.  
 [15] Press Information Bureau, Government of India, “Launch of Grievance Redressal Portal of UGC,” Mar. 23, 2015.  

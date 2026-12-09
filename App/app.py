@@ -232,10 +232,6 @@ if "tickets_df" not in st.session_state:
     st.session_state["tickets_df"] = engine.load_tickets(artifacts)
 if "reviews_df" not in st.session_state:
     st.session_state["reviews_df"] = engine.load_reviews()
-if "onboarded_df" not in st.session_state:
-    st.session_state["onboarded_df"] = engine.load_signed_up_institutions(artifacts)
-if "admin_user" not in st.session_state:
-    st.session_state["admin_user"] = None
 if "ew_overrides" not in st.session_state:
     st.session_state["ew_overrides"] = {}
 if "active_page" not in st.session_state:
@@ -252,8 +248,6 @@ if "last_review_action" not in st.session_state:
     st.session_state["last_review_action"] = None
 if "last_review_mailto" not in st.session_state:
     st.session_state["last_review_mailto"] = None
-if "last_admin_action" not in st.session_state:
-    st.session_state["last_admin_action"] = None
 if "draft_query_text" not in st.session_state:
     st.session_state["draft_query_text"] = ""
 if "selected_track_ticket_id" not in st.session_state:
@@ -261,9 +255,7 @@ if "selected_track_ticket_id" not in st.session_state:
 
 tickets_df = st.session_state["tickets_df"]
 reviews_df = st.session_state["reviews_df"]
-onboarded_df = st.session_state["onboarded_df"]
 inst_priors = artifacts["inst_priors"]
-effective_sites = engine.get_effective_site_catalog(artifacts, onboarded_df)
 cal_weights = artifacts["cal_weights"]
 eval_summary = artifacts["eval_summary"]
 
@@ -272,14 +264,9 @@ eval_summary = artifacts["eval_summary"]
 # ==============================================================================
 with st.sidebar:
     st.markdown("### Platform Context & Controls")
-    scope_options = [
-        "Northern Cape Pilot (Active — 6 Sites)",
-        f"All Signed-Up Pilot & Scaled Institutions ({len(onboarded_df)} Sites)",
-        "National Benchmark View (All 170+ Sites)",
-    ]
     scope_mode = st.radio(
         "Institutional Scope",
-        scope_options,
+        ["Northern Cape Pilot (Active — 6 Sites)", "National Benchmark View (All 170 Sites)"],
         index=0,
     )
     month_options = dict(zip(cal_weights["month"], cal_weights["month_name"] + " — " + cal_weights["academic_stress_window"]))
@@ -294,15 +281,13 @@ with st.sidebar:
     st.caption("Default scope restricts portals & trackers strictly to Northern Cape Pilot institutions (SPU, NC Urban TVET, NC Rural TVET, UNISA Kimberley).")
 
 if scope_mode.startswith("Northern Cape"):
-    scoped_sites = effective_sites[
-        (effective_sites["site_id"].isin(engine.NORTHERN_CAPE_PILOT_SITE_IDS))
-        | (effective_sites["province"] == "Northern Cape")
-        | (effective_sites["institution_name"].str.contains("Northern Cape|Sol Plaatje", case=False, na=False))
+    scoped_sites = inst_priors[
+        (inst_priors["site_id"].isin(engine.NORTHERN_CAPE_PILOT_SITE_IDS))
+        | (inst_priors["province"] == "Northern Cape")
+        | (inst_priors["institution_name"].str.contains("Northern Cape|Sol Plaatje", case=False, na=False))
     ].copy()
-elif scope_mode.startswith("All Signed-Up"):
-    scoped_sites = effective_sites[effective_sites["site_id"].isin(onboarded_df["site_id"])].copy()
 else:
-    scoped_sites = effective_sites.copy()
+    scoped_sites = inst_priors.copy()
 
 tickets_scoped = tickets_df[tickets_df["campus_id"].isin(scoped_sites["site_id"])].copy()
 if scope_mode.startswith("Northern Cape") and len(tickets_scoped) > 0:
@@ -313,14 +298,13 @@ scorecard_all = engine.build_campus_scorecard_table(
     tickets_df=tickets_scoped,
     selected_month=selected_month,
     operational_overrides=st.session_state["ew_overrides"],
-    site_catalog=effective_sites,
 )
 scorecard_scoped = scorecard_all[scorecard_all["site_id"].isin(scoped_sites["site_id"])].copy()
 
 # ==============================================================================
-# TOP HEADER BAR (Matches Mockup; Top Sasria Link Removed; Admin Login Icon on Right)
+# TOP HEADER BAR (Matches Mockup; Top Sasria Link Removed as Instructed)
 # ==============================================================================
-h_left, h_btn, h_pill, h_adm = st.columns([3.1, 1.35, 1.85, 1.0], vertical_alignment="center")
+h_left, h_btn, h_pill = st.columns([3.4, 1.5, 2.0], vertical_alignment="center")
 with h_left:
     st.markdown(
         """
@@ -336,10 +320,12 @@ with h_left:
         """,
         unsafe_allow_html=True,
     )
+def _go_page(target_page: str) -> None:
+    st.session_state["active_page"] = target_page
+
+
 with h_btn:
-    if st.button("★  Platform Reviews", use_container_width=True, key="nav_reviews"):
-        st.session_state["active_page"] = "Learn Hub"
-        st.rerun()
+    st.button("★  Platform Reviews", use_container_width=True, key="nav_reviews", on_click=_go_page, args=("Learn Hub",))
 with h_pill:
     st.markdown(
         """
@@ -349,13 +335,6 @@ with h_pill:
         """,
         unsafe_allow_html=True,
     )
-with h_adm:
-    adm_user = st.session_state.get("admin_user")
-    adm_lbl = f"● Admin ({adm_user['username']})" if adm_user else "Admin Login"
-    adm_type = "primary" if st.session_state["active_page"] == "Admin Console" else "secondary"
-    if st.button(adm_lbl, type=adm_type, use_container_width=True, key="nav_admin"):
-        st.session_state["active_page"] = "Admin Console"
-        st.rerun()
 
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
@@ -374,37 +353,36 @@ with st.container(border=True):
             st.markdown("**Enter Student Portal**")
             st.caption("Submit private queries, launch collective petitions, and track SLA resolution stages.")
             st_type = "primary" if st.session_state["active_page"] in ("Overview", "Student Portal") else "secondary"
-            if st.button("Access Student Portal →", type=st_type, use_container_width=True, key="btn_portal_student"):
-                st.session_state["active_page"] = "Student Portal"
-                st.rerun()
+            st.button("Access Student Portal →", type=st_type, use_container_width=True, key="btn_portal_student", on_click=_go_page, args=("Student Portal",))
 
     with pc2:
         with st.container(border=True):
             st.markdown("**Enter SRC / Handler Queue**")
             st.caption("Manage campus grievances, triage priority tickets, and coordinate external agency escalations.")
             src_type = "primary" if st.session_state["active_page"] == "SRC Queue" else "secondary"
-            if st.button("Access Queue →", type=src_type, use_container_width=True, key="btn_portal_src"):
-                st.session_state["active_page"] = "SRC Queue"
-                st.rerun()
+            st.button("Access Queue →", type=src_type, use_container_width=True, key="btn_portal_src", on_click=_go_page, args=("SRC Queue",))
 
     with pc3:
         with st.container(border=True):
             st.markdown("**Enter Management Dashboard**")
             st.caption("Access 6-driver campus risk scorecard, early-intervention triggers, and Sasria resilience hub.")
             mgmt_type = "primary" if st.session_state["active_page"] == "Management Dashboard" else "secondary"
-            if st.button("Access Dashboard →", type=mgmt_type, use_container_width=True, key="btn_portal_mgmt"):
-                st.session_state["active_page"] = "Management Dashboard"
-                st.rerun()
+            st.button("Access Dashboard →", type=mgmt_type, use_container_width=True, key="btn_portal_mgmt", on_click=_go_page, args=("Management Dashboard",))
+
+def render_back_to_home(key_suffix: str) -> None:
+    """Consistent 1-click Back to Home navigation button for sub-pages."""
+    _, b_col = st.columns([4.2, 1.2])
+    with b_col:
+        st.button("← Back to Home", use_container_width=True, key=f"btn_back_home_{key_suffix}", on_click=_go_page, args=("Overview",))
+
 
 # Breadcrumb bar when inside any sub-page
 if st.session_state["active_page"] != "Overview":
     b_left, b_right = st.columns([4, 1.3], vertical_alignment="center")
     with b_left:
-        st.caption(f"Active Workspace: **Overview  ›  {st.session_state['active_page']}**")
+        st.caption(f"Active Workspace: **Home (Overview)  ›  {st.session_state['active_page']}**")
     with b_right:
-        if st.button("← Back to National Overview", use_container_width=True, key="btn_back_home"):
-            st.session_state["active_page"] = "Overview"
-            st.rerun()
+        st.button("← Back to Home", use_container_width=True, key="btn_back_home", on_click=_go_page, args=("Overview",))
 
 
 # ==============================================================================
@@ -631,7 +609,7 @@ def render_overview_page():
             st.markdown(
                 """
                 <div style="display:flex; justify-content:flex-end; width:100%;">
-                    <a class="sv-blue-btn" href="https://sasria.co.za/?p=169" target="_blank">
+                    <a class="sv-blue-btn" href="https://sasria.co.za/our-offerings/tertiary-institutions/" target="_blank">
                         Visit Official Sasria Site: www.sasria.co.za ↗
                     </a>
                 </div>
@@ -803,7 +781,7 @@ def render_student_portal():
         if not q_text.strip():
             st.error("Please enter a grievance description (or tap one of the quick examples above) before submitting.")
         else:
-            site_row = effective_sites[effective_sites["site_id"] == chosen_site_id].iloc[0]
+            site_row = inst_priors[inst_priors["site_id"] == chosen_site_id].iloc[0]
             existing_nums = [
                 int(str(tid).split("-")[-1])
                 for tid in tickets_df["ticket_id"].tolist()
@@ -937,6 +915,8 @@ def render_student_portal():
                     st.toast(f"{sel_tid} marked Resolved")
                     st.rerun()
 
+    render_back_to_home("student")
+
 
 # ==============================================================================
 # PAGE 3: SRC & HANDLER QUEUE
@@ -1038,6 +1018,8 @@ def render_src_queue():
         if len(corr_log) > 0:
             with st.expander(f"View Logged Handler Corrections ({len(corr_log)} entries)"):
                 st.dataframe(corr_log.tail(10), use_container_width=True, hide_index=True)
+
+    render_back_to_home("src")
 
 
 # ==============================================================================
@@ -1200,13 +1182,15 @@ def render_management_dashboard():
         st.markdown(
             """
             <div style="text-align:right; margin-top:0.5rem;">
-                <a class="sv-blue-btn" href="https://sasria.co.za/?p=169" target="_blank">
+                <a class="sv-blue-btn" href="https://sasria.co.za/our-offerings/tertiary-institutions/" target="_blank">
                     Visit Official Sasria Site: www.sasria.co.za ↗
                 </a>
             </div>
             """,
             unsafe_allow_html=True,
         )
+
+    render_back_to_home("mgmt")
 
 
 # ==============================================================================
@@ -1354,209 +1338,7 @@ def render_learn_hub():
                     st.toast("Platform review saved")
                     st.rerun()
 
-
-# ==============================================================================
-# PAGE 6: ADMIN PORTAL (PROVINCIAL SCALING & SIGNED-UP INSTITUTIONS)
-# ==============================================================================
-def render_admin_portal():
-    st.markdown("### Platform Administration & Provincial Scaling Console")
-    st.caption("Authorized Team OptiMinds administrators manage signed-up pilot institutions and onboard additional South African provinces for national scaling.")
-
-    if st.session_state.get("last_admin_action"):
-        st.success(st.session_state["last_admin_action"])
-        if st.button("Clear Admin Notice", key="clear_admin_action"):
-            st.session_state["last_admin_action"] = None
-            st.rerun()
-
-    adm_user = st.session_state.get("admin_user")
-    if not adm_user:
-        _, login_col, _ = st.columns([0.8, 1.4, 0.8])
-        with login_col:
-            with st.container(border=True):
-                st.markdown("#### Administrator Sign-In (Team OptiMinds)")
-                st.caption("Authorized handles: **Des**, **Siya**, **Hlogi**, **Sima**")
-                with st.form("admin_login_form", clear_on_submit=False):
-                    u_in = st.text_input("Username", placeholder="Des / Siya / Hlogi / Sima", key="adm_username_in")
-                    p_in = st.text_input("Password", type="password", placeholder="Enter team passcode", key="adm_password_in")
-                    login_sub = st.form_submit_button("Sign In to Admin Console", type="primary", use_container_width=True)
-                if login_sub:
-                    res = engine.authenticate_admin(u_in, p_in)
-                    if res["authenticated"]:
-                        st.session_state["admin_user"] = res
-                        st.session_state["last_admin_action"] = f"Signed in as {res['username']} ({res['full_name']}). Welcome to the Provincial Scaling Console."
-                        st.toast(f"Welcome, {res['username']}")
-                        st.rerun()
-                    else:
-                        st.error("Invalid username or password. Please verify one of the authorized handles (Des, Siya, Hlogi, Sima) and passcode.")
-        return
-
-    # Logged-in Admin Session Header
-    bar_l, bar_r = st.columns([3.5, 1.0], vertical_alignment="center")
-    with bar_l:
-        st.info(f"**Authenticated Admin:** {adm_user['full_name']} (`{adm_user['username']}`) · Role: {adm_user['role']}")
-    with bar_r:
-        if st.button("Sign Out", use_container_width=True, key="btn_admin_logout"):
-            st.session_state["admin_user"] = None
-            st.session_state["last_admin_action"] = None
-            st.rerun()
-
-    cur_onboarded = st.session_state["onboarded_df"]
-    ak1, ak2, ak3, ak4 = st.columns(4)
-    ak1.metric("Signed-Up Sites / Campuses", int(len(cur_onboarded)))
-    ak2.metric("Active Provinces", int(cur_onboarded["province"].nunique()) if len(cur_onboarded) else 0)
-    ak3.metric("Universities Signed Up", int((cur_onboarded["sector"] == "University").sum()) if len(cur_onboarded) else 0)
-    ak4.metric("TVET / Other Sites", int((cur_onboarded["sector"] != "University").sum()) if len(cur_onboarded) else 0)
-
-    tab_reg, tab_scale = st.tabs([
-        f"Existing Signed-Up Institutions ({len(cur_onboarded)})",
-        "Add New Province / Institutions for Scaling",
-    ])
-
-    with tab_reg:
-        with st.container(border=True):
-            st.markdown("#### Signed-Up Institutions & Rollout Registry")
-            st.caption("Starts strictly with the 6 Northern Cape Pilot sites. Newly added provinces & institutions appear here immediately and unlock in Platform Scope controls.")
-            prov_filter = st.multiselect(
-                "Filter Signed-Up Registry by Province",
-                options=sorted(cur_onboarded["province"].unique().tolist()),
-                default=sorted(cur_onboarded["province"].unique().tolist()),
-                key="adm_reg_prov_filter",
-            )
-            shown_reg = cur_onboarded[cur_onboarded["province"].isin(prov_filter)].copy()
-            st.dataframe(
-                shown_reg[[
-                    "site_id", "province", "institution_name", "campus_or_site_name",
-                    "sector", "rollout_stage", "onboarded_by", "onboarded_date",
-                ]],
-                use_container_width=True,
-                hide_index=True,
-            )
-
-            non_core = cur_onboarded[~cur_onboarded["is_core_pilot"].fillna(False)]
-            if len(non_core) > 0:
-                st.markdown("##### Offboard a Scaled Institution")
-                rm_cols = st.columns([2.2, 1.0], vertical_alignment="bottom")
-                with rm_cols[0]:
-                    rm_sid = st.selectbox(
-                        "Select Scaled Site to Remove (Core Northern Cape Pilot sites are protected):",
-                        options=non_core["site_id"].tolist(),
-                        format_func=lambda sid: f"{sid} — {non_core.loc[non_core['site_id']==sid, 'institution_name'].iloc[0]} ({non_core.loc[non_core['site_id']==sid, 'province'].iloc[0]})",
-                        key="adm_remove_sid",
-                    )
-                with rm_cols[1]:
-                    if st.button("Remove Scaled Site", use_container_width=True, key="btn_remove_scaled"):
-                        upd_df, ok = engine.remove_signed_up_institution(rm_sid)
-                        if ok:
-                            st.session_state["onboarded_df"] = upd_df
-                            st.session_state["last_admin_action"] = f"Removed scaled institution {rm_sid} from active registry."
-                            st.rerun()
-
-    with tab_scale:
-        c_cat, c_cust = st.columns(2, gap="large")
-        already_ids = set(cur_onboarded["site_id"].astype(str).tolist())
-
-        with c_cat:
-            with st.container(border=True):
-                st.markdown("#### Option A · Scale from Verified 170-Site National Registry")
-                st.caption("Select a South African province to view un-onboarded universities or TVET colleges ready to join Student Voice.")
-                all_provs = sorted(inst_priors["province"].dropna().unique().tolist())
-                sel_prov = st.selectbox("Target Province for Scaling", options=all_provs, index=all_provs.index("Western Cape") if "Western Cape" in all_provs else 0, key="adm_scale_prov")
-                avail_prov_df = inst_priors[(inst_priors["province"] == sel_prov) & (~inst_priors["site_id"].isin(already_ids))].copy()
-
-                if len(avail_prov_df) == 0:
-                    st.info(f"All verified institutions listed under **{sel_prov}** are already signed up!")
-                else:
-                    avail_labels = {
-                        r["site_id"]: f"{r['institution_name']} — {r['campus_or_site_name']} ({r['sector']})"
-                        for _, r in avail_prov_df.iterrows()
-                    }
-                    label_to_sid = {v: k for k, v in avail_labels.items()}
-                    chosen_raw = st.multiselect(
-                        f"Select Institutions / Campuses in {sel_prov} ({len(avail_prov_df)} available)",
-                        options=list(avail_labels.keys()),
-                        format_func=lambda k: avail_labels.get(k, str(k)),
-                        key="adm_scale_multiselect",
-                    )
-                    chosen_sids = [label_to_sid.get(x, x) for x in chosen_raw if x in avail_labels or x in label_to_sid]
-                    src_lead_in = st.text_input("SRC Provincial Liaison Contact", value=f"SRC Liaison Officer ({sel_prov})", key="adm_cat_src")
-                    mgmt_lead_in = st.text_input("Institutional Management Lead", value="Director: Student Affairs & Risk", key="adm_cat_mgmt")
-                    rollout_in = st.selectbox("Scaling Wave / Phase", ["Phase 2 Provincial Scaling", "Phase 3 National Rollout", "Pilot Expansion"], key="adm_cat_phase")
-
-                    if st.button("Onboard Selected Institutions", type="primary", use_container_width=True, key="btn_add_catalog_sites"):
-                        if not chosen_sids:
-                            st.error("Please choose at least one institution or campus to onboard.")
-                        else:
-                            to_add = []
-                            for sid in chosen_sids:
-                                match_rows = avail_prov_df[avail_prov_df["site_id"] == sid]
-                                if len(match_rows) == 0:
-                                    continue
-                                row = match_rows.iloc[0]
-                                to_add.append({
-                                    "site_id": str(row["site_id"]),
-                                    "institution_name": str(row["institution_name"]),
-                                    "campus_or_site_name": str(row["campus_or_site_name"]),
-                                    "sector": str(row["sector"]),
-                                    "province": str(row["province"]),
-                                    "enrolment_2014": float(row["enrolment_2014"]) if pd.notna(row["enrolment_2014"]) else 5000.0,
-                                    "rollout_stage": rollout_in,
-                                    "src_lead": src_lead_in,
-                                    "mgmt_lead": mgmt_lead_in,
-                                })
-                            upd_df, added_cnt = engine.add_signed_up_institutions(to_add, onboarded_by=adm_user["username"])
-                            st.session_state["onboarded_df"] = upd_df
-                            st.session_state["last_admin_action"] = (
-                                f"Onboarded {added_cnt} new site(s) in {sel_prov} (Signed in as {adm_user['username']}). "
-                                f"Total signed-up institutions: {len(upd_df)}."
-                            )
-                            st.toast(f"Onboarded {added_cnt} {sel_prov} site(s)")
-                            st.rerun()
-
-        with c_cust:
-            with st.container(border=True):
-                st.markdown("#### Option B · Register New Province / Custom Institution")
-                st.caption("Use this when adding a new campus, TVET site, or provincial partner outside the historical 2014 registry.")
-                cust_prov = st.selectbox("Province", options=engine.SA_PROVINCES, index=3, key="adm_cust_prov")
-                cust_inst = st.text_input("Institution Name", placeholder="e.g., University of Mpumalanga / Gauteng Central TVET", key="adm_cust_inst")
-                cust_camp = st.text_input("Campus / Site Name", placeholder="e.g., Mbombela Main Campus", key="adm_cust_camp")
-                cc1, cc2 = st.columns(2)
-                with cc1:
-                    cust_sector = st.selectbox("Sector", ["University", "TVET", "Private HEI / CET"], key="adm_cust_sector")
-                with cc2:
-                    cust_enr = st.number_input("Estimated Students", min_value=100, max_value=400000, value=6000, step=500, key="adm_cust_enr")
-
-                if st.button("Register & Scale New Institution", use_container_width=True, key="btn_add_custom_site"):
-                    if not cust_inst.strip() or not cust_camp.strip():
-                        st.error("Please enter both Institution Name and Campus / Site Name.")
-                    else:
-                        custom_nums = [
-                            int(str(s).replace("SCALED_", ""))
-                            for s in cur_onboarded["site_id"].tolist()
-                            if str(s).startswith("SCALED_") and str(s).replace("SCALED_", "").isdigit()
-                        ]
-                        next_sc = (max(custom_nums) + 1) if custom_nums else 1
-                        new_sid = f"SCALED_{next_sc:03d}"
-                        upd_df, added_cnt = engine.add_signed_up_institutions(
-                            [{
-                                "site_id": new_sid,
-                                "institution_name": cust_inst.strip(),
-                                "campus_or_site_name": cust_camp.strip(),
-                                "sector": cust_sector,
-                                "province": cust_prov,
-                                "enrolment_2014": float(cust_enr),
-                                "rollout_stage": f"Custom Provincial Scaling ({cust_prov})",
-                                "src_lead": f"SRC Campus Liaison ({cust_inst.strip()})",
-                                "mgmt_lead": "Director: Student Affairs",
-                            }],
-                            onboarded_by=adm_user["username"],
-                        )
-                        st.session_state["onboarded_df"] = upd_df
-                        st.session_state["last_admin_action"] = (
-                            f"Registered {new_sid}: {cust_inst.strip()} — {cust_camp.strip()} ({cust_prov}) "
-                            f"by Admin {adm_user['username']}. Total signed-up sites: {len(upd_df)}."
-                        )
-                        st.toast(f"Registered {cust_inst.strip()} ({cust_prov})")
-                        st.rerun()
+    render_back_to_home("learn")
 
 
 # ==============================================================================
@@ -1573,5 +1355,3 @@ elif page == "Management Dashboard":
     render_management_dashboard()
 elif page == "Learn Hub":
     render_learn_hub()
-elif page == "Admin Console":
-    render_admin_portal()

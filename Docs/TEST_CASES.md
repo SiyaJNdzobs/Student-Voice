@@ -12,7 +12,6 @@
 1. Confirm dependencies are installed: `pip install -r requirements.txt` (for local testing).
 2. Confirm clean Northern Cape baseline data files exist under `App/data/` (auto-generated on first app load if absent):
    * `App/data/pilot_tickets.json` (`6` Northern Cape pilot cases)
-   * `App/data/signed_up_institutions.json` (`6` Northern Cape pilot sites)
    * `App/data/platform_reviews.json` & `App/data/platform_reviews.csv` (`3` baseline reviews)
 3. *(Optional for live background email tests)* On Streamlit Cloud (**Settings → Secrets**) or `.streamlit/secrets.toml` locally, configure:
    ```toml
@@ -26,11 +25,11 @@
 
 | ID | Feature / Check | Steps to Execute | Expected Result |
 | :--- | :--- | :--- | :--- |
-| **TC-1.1** | Top Header & Responsive Full-Width Layout | Open [studentvoice.streamlit.app](https://studentvoice.streamlit.app/) (or local `Overview`). | Top bar (`SV Student Voice`, `★ Platform Reviews`, `Public View - No Login Required - Live`, `Admin Login`) is completely visible below Streamlit Cloud's top toolbar with crisp text contrast and minimal side-margin waste. |
+| **TC-1.1** | Top Header & Responsive Full-Width Layout | Open [studentvoice.streamlit.app](https://studentvoice.streamlit.app/) (or local `Overview`). | Top bar (`SV Student Voice`, `★ Platform Reviews`, `Public View - No Login Required - Live`) is completely visible below Streamlit Cloud's top toolbar with crisp text contrast and minimal side-margin waste. |
 | **TC-1.2** | Portal Entry Strip & Navigation Cues | Inspect the 3 cards under `SELECT YOUR PORTAL TO ENTER THE PLATFORM`. | Displays **Enter Student Portal**, **Enter SRC / Handler Queue**, and **Enter Management Dashboard** cleanly side-by-side. |
 | **TC-1.3** | Chart 1 — National Infrastructure Damage (`2000–2026`) | Inspect Chart 1 & hover over points. | Plots `2000–2026` national figures (`2013: R4.1M`, `2015/16: R300.3M`, `FMF 2015–18: R786.0M`, `2020–21: R32.8M`, `2025 Fort Hare: R250M–R500M`); leader arrows keep all text clear of the curve. |
 | **TC-1.4** | KPI Cards & Charts 2–3 (`Protest Dynamics`) | Inspect right KPI column, Chart 2 (`SCAD` seasonality), and Chart 3 (`Root Grievance Drivers`). | KPI cards show `42.4%`, `57.1%`, and `0.766 ROC-AUC`. Chart 2 shows shaded `Registration (38.5%)` and `Pre-Exam / Fees (46.2%)` bands at the top with no overlap; Chart 3 ranks grievance counts (`n=21`). |
-| **TC-1.5** | Bottom Sasria Card & Official Link | Scroll to `Sasria Resilience Context` card at bottom. | Blue button `Visit Official Sasria Site: www.sasria.co.za ↗` stays cleanly inside the card border and opens Sasria in a new browser tab. Notice there is **no** duplicate Sasria button in the top header. |
+| **TC-1.5** | Bottom Sasria Card & Official Link | Scroll to `Sasria Resilience Context` card at bottom. | Blue button `Visit Official Sasria Site: www.sasria.co.za ↗` stays cleanly inside the card border and opens Sasria's official Tertiary Institutions page (`https://sasria.co.za/our-offerings/tertiary-institutions/`, HTTP 200) in a new browser tab. Notice there is **no** duplicate Sasria button in the top header. |
 
 ---
 
@@ -84,27 +83,12 @@ Navigate via top header **★ Platform Reviews** (or **← Back to National Over
 
 ---
 
-## Suite 6 — Admin Login & Provincial Scaling Console (`Admin Login`)
+## Suite 6 — Navigation (`← Back to Home`) & Automated Regression Check
 
-Navigate via top-right **Admin Login** button.
-
-| ID | Feature / Check | Steps to Execute | Expected Result |
-| :--- | :--- | :--- | :--- |
-| **TC-6.1** | Invalid Credential Rejection | Try username `Des` with password `wrongpass` (or unknown user with `OptiMinds2026`) and submit. | Displays red error message (`Invalid username or password...`) without crashing. |
-| **TC-6.2** | Valid Login (All 4 Admin Handles) | Sign in sequentially (using **Sign Out** between checks) with `Des`, `Siya`, `Hlogi`, and `Sima` using password `OptiMinds2026`. | All `4` usernames authenticate cleanly, display full member name in header session bar, and change top button to `● Admin (<username>)`. |
-| **TC-6.3** | Existing Signed-Up Institutions Registry | Inspect **Existing Signed-Up Institutions (6)** tab immediately after login. | Displays `6` signed-up sites (`Active Provinces: 1 — Northern Cape`) backed by `App/data/signed_up_institutions.json`. |
-| **TC-6.4** | Option A — Scale from Verified 170-Site Registry | Go to **Add New Province / Institutions for Scaling** → pick a province (e.g., `Western Cape` or `Gauteng`), select 1+ campuses, and click **Onboard Selected Institutions**. | Persistent confirmation banner updates count (`6 → 7+`); newly onboarded site appears in **Existing Signed-Up Institutions** and unlocks under the sidebar's `All Signed-Up Pilot & Scaled Institutions` option. |
-| **TC-6.5** | Option B — Register Custom Province / Institution | Under **Option B**, pick a province (e.g., `Mpumalanga`), enter `University of Mpumalanga` + `Mbombela Main Campus`, choose sector/students, and click **Register & Scale New Institution**. | Assigns auto-ID (`SCALED_001`), persists to `signed_up_institutions.json`, shows confirmation banner, and makes the custom site selectable across portals when Scaled scope is active. |
-| **TC-6.6** | Offboard Scaled Site (With Pilot Protection) | Return to **Existing Signed-Up Institutions** → select a newly added `SCALED_001` site under **Offboard a Scaled Institution** and click **Remove Scaled Site**. | Removes the scaled test site cleanly; core Northern Cape Pilot sites (`is_core_pilot: true`) cannot be accidentally deleted from the offboard list. |
-
----
-
-## Suite 7 — Breadcrumb Navigation & Automated Regression Command
-
-1. **Breadcrumb Check:** On any sub-page (`Student Portal`, `SRC Queue`, `Management Dashboard`, `Learn Hub`, `Admin Console`), click **← Back to National Overview** to confirm clean return to `Overview`.
+1. **Back-to-Home Navigation Check (Top & Bottom):** Inside **each** sub-page (`Student Portal`, `SRC Queue`, `Management Dashboard`, `Learn Hub`), verify both the top breadcrumb **← Back to Home** button and the bottom **← Back to Home** button return you cleanly to `Overview`.
 2. **Automated Regression Check (Run Before Any Git Push):**
    ```powershell
    python -m py_compile App/app.py App/engine.py Monitoring/monitoring_utils.py
    streamlit run App/app.py --server.headless true
    ```
-   *(Recommended if you run `AppTest` via Anaconda Python: execute the headless `streamlit.testing.v1.AppTest` navigation check to confirm `0` uncaught exceptions across all 6 views before pushing to GitHub.)*
+   *(Recommended if you run `AppTest` via Anaconda Python: execute the headless `streamlit.testing.v1.AppTest` navigation check to confirm `0` uncaught exceptions across all 5 views before pushing to GitHub.)*
