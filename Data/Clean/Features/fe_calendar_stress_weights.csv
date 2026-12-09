@@ -1,0 +1,13 @@
+month,month_name,scad_edu_events,raw_share_pct,calendar_stress_weight,academic_stress_window
+1,Jan,0,0.0,0.48,Standard Academic / Recess
+2,Feb,4,30.8,2.4,Registration & NSFAS Payout (Feb–Mar)
+3,Mar,1,7.7,0.96,Registration & NSFAS Payout (Feb–Mar)
+4,Apr,0,0.0,0.48,Standard Academic / Recess
+5,May,2,15.4,1.44,Mid-Year Assessment Pressure (May)
+6,Jun,0,0.0,0.48,Standard Academic / Recess
+7,Jul,0,0.0,0.48,Standard Academic / Recess
+8,Aug,0,0.0,0.48,Standard Academic / Recess
+9,Sep,3,23.1,1.92,Pre-Exam & Fee Clearance (Sep–Oct)
+10,Oct,3,23.1,1.92,Pre-Exam & Fee Clearance (Sep–Oct)
+11,Nov,0,0.0,0.48,Standard Academic / Recess
+12,Dec,0,0.0,0.48,Standard Academic / Recess

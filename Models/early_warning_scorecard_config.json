@@ -1,0 +1,81 @@
+{
+  "weights": {
+    "funding_delay_rate": 0.25,
+    "financial_exclusion_rate": 0.2,
+    "service_complaint_rate": 0.15,
+    "grievances_per_1k_students": 0.15,
+    "prior_protests_3m": 0.15,
+    "target_calendar_stress_weight": 0.1
+  },
+  "training_bounds_2011_2020": {
+    "funding_delay_rate": {
+      "q05": 0.018276861964336616,
+      "q95": 0.20653874368047279
+    },
+    "financial_exclusion_rate": {
+      "q05": 0.015415386817709266,
+      "q95": 0.032911970472920694
+    },
+    "service_complaint_rate": {
+      "q05": 0.00495345492814366,
+      "q95": 0.010977287319270959
+    },
+    "grievances_per_1k_students": {
+      "q05": 0.0,
+      "q95": 0.6754570021111677
+    },
+    "prior_protests_3m": {
+      "q05": 0.0,
+      "q95": 10.0
+    },
+    "target_calendar_stress_weight": {
+      "q05": 0.48,
+      "q95": 2.4
+    }
+  },
+  "risk_tiers": {
+    "Low": [
+      0,
+      35
+    ],
+    "Medium": [
+      35,
+      65
+    ],
+    "High": [
+      65,
+      100
+    ]
+  },
+  "feature_columns_m2": [
+    "funding_delay_rate",
+    "avg_funding_delay_days_imputed",
+    "avg_funding_delay_days_missing_flag",
+    "financial_exclusion_rate",
+    "service_complaint_rate",
+    "food_support_rate",
+    "funded_student_share",
+    "debt_per_student_zar",
+    "accommodation_pressure_ratio",
+    "support_spend_per_student_zar",
+    "support_to_security_ratio",
+    "insured_coverage_ratio",
+    "grievances_per_1k_students",
+    "collective_ticket_share",
+    "repeat_ticket_share",
+    "funding_ticket_share",
+    "unresolved_ticket_rate",
+    "mean_intake_priority",
+    "delay_rate_3m_mean",
+    "delay_rate_mom_delta",
+    "grievances_3m_mean",
+    "prior_protests_3m",
+    "prior_damage_events_3m",
+    "has_grievance_system",
+    "has_mediation_services",
+    "hist_damage_per_student_imputed",
+    "hist_caution_flag",
+    "target_calendar_stress_weight",
+    "target_is_peak_window"
+  ]
+}

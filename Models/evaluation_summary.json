@@ -1,0 +1,27 @@
+{
+  "model_1_query_triage": {
+    "production_architecture": "TF-IDF + LogisticRegression with Rule-Lexicon Fallback (conf < 0.65)",
+    "sandbox_chrono_macro_f1": 1.0,
+    "sandbox_groupkfold_macro_f1": 1.0,
+    "real_corpus_rule_macro_f1": 0.6237,
+    "real_corpus_tfidf_macro_f1": 0.5378,
+    "real_corpus_hybrid_macro_f1": 0.6127,
+    "human_review_threshold": 0.65,
+    "caveat": "Retrain TF-IDF/LR on Northern Cape pilot student-written tickets once collected."
+  },
+  "model_2_early_warning": {
+    "recommended_day1_model": "6-Driver Interpretable Weighted Risk Scorecard (0-100)",
+    "ml_calibration_companion": "L2 Logistic Regression (29 features)",
+    "test_window": "2023-2026 (n=4,431 campus-months)",
+    "scorecard_roc_auc": 0.7663,
+    "scorecard_pr_auc": 0.461,
+    "logreg_roc_auc": 0.769,
+    "logreg_pr_auc": 0.4697,
+    "static_prior_roc_auc": 0.5716,
+    "tier_thresholds": {
+      "Low": "<35",
+      "Medium": "35-64",
+      "High": ">=65"
+    }
+  }
+}
