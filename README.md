@@ -289,4 +289,4 @@ By connecting students, SRCs, university management, and relevant resilience sta
 | Machuene Des Rakobela | [Des-star-droid](https://github.com/Des-star-droid) | ICT |
 | Seraphine Mutwambaka Bharula | [Starfire-star](https://github.com/Starfire-star) | Computer Science |
 | Simamkele Jokose | [Princess24-maker](https://github.com/Princess24-maker) | ICT |
-| Jodeane Kyle Bee | [Jodeane](https://github.com/Jodeane) | — |
+| Jodeane Kyle Bee | [Jodeane](https://github.com/Jodeane) | ICT |
