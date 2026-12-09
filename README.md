@@ -4,17 +4,24 @@
 
 Opted Challenge Pillars: **Early Intervention** and **Education**, with **Sasria** integrated as a core institutional resilience stakeholder while strictly upholding students' right to lawful, peaceful protest.
 
-**Deployed App:** `[Live App Link — Deployment Pending (Stage 6)]`
+**Deployed App:** `[Live App Link — Local Ready via streamlit run App/app.py | Cloud URL Pending]`
 
 ---
 
 ## What the App Does
 
-**Student-Voice** replaces fragmented letters, emails, and unlogged meetings with one transparent workspace across four connected views:
-1. **Student Portal:** Submit private queries or collective petitions, view assigned handler/deputy and expected SLA deadlines, inspect external agency tags (`NSFAS`, `DHET`, `Municipality`), and contest automated routing classifications.
-2. **SRC Tracker:** Monitor aggregate grievance queues, missed deadlines, and six-stage escalation-ladder progression (`Query` $\rightarrow$ `Repeat` $\rightarrow$ `Memorandum` $\rightarrow$ `Ultimatum` $\rightarrow$ `Organised Action` $\rightarrow$ `Property Damage`).
-3. **Management Early-Warning Dashboard:** View campus-level `Low (<35)`, `Medium (35–64)`, and `High (>=65)` Escalation Pressure indicators driven by live ticket backlogs, funding delays, financial exclusions, and academic-calendar stress (`Feb–Mar`, `Sep–Oct`).
-4. **Learn Hub & Core Sasria Resilience Hub:** Educates students on grievance pathways and verified consequences of property damage, while giving university risk offices an isolated Sasria cover, asset coverage-ratio, and broker linkage hub (student grievance data never reaches Sasria, insurers, or campus security).
+**Student-Voice** replaces fragmented letters, emails, and unlogged meetings with one transparent workspace across a public National Overview and four connected portals (`App/app.py` + `App/engine.py`):
+1. **National Stability & Risk Overview (Landing Page):** Displays the `2000–2026` national higher-education infrastructure damage timeline (`Q1021`, `SAnews`, `Business Day`, `Ministry`, `Parliament/DM`), academic-calendar protest seasonality (`SCAD`), and coded grievance drivers (`57.1%` funding/fees), alongside core Sasria special-risk context and portal entry cards.
+2. **Student Portal:** Submit private queries or collective petitions, preview automated Hybrid NLP routing (`conf < 0.65` human review flag), inspect external-agency tags (`NSFAS`, `DHET`, `Municipality`), contest classifications, and track live SLA progress.
+3. **SRC & Handler Queue:** Prioritizes tickets by SLA urgency and repeat/collective escalation stage, filters external bottlenecks, and logs confirmed handler corrections into `Monitoring/handler_corrections_log.csv`.
+4. **Management Dashboard & Core Sasria Resilience Hub:** Shows the campus-level `Low (<35)`, `Medium (35–64)`, and `High (>=65)` Early-Warning Scorecard (`0.766` ROC-AUC), live stress simulator, and an isolated **Sasria Resilience Hub** (strictly walled off from all student grievance records).
+5. **Learn Hub & Platform Transparency:** Explains query routing, SLA timelines, peaceful protest protections, and verified empirical costs of property damage.
+
+### Run Locally
+```bash
+pip install -r requirements.txt
+streamlit run App/app.py
+```
 
 ---
 

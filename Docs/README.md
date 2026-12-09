@@ -3,7 +3,7 @@
 **Project:** Student-Voice — Transparent Grievance-to-Resolution & Early-Warning Platform for South African Higher Education  
 **Challenge:** DIRISA Student Datathon Challenge 2026 (*Understanding Student Protest Dynamics in South Africa*)  
 **Team:** OptiMinds | Sol Plaatje University  
-**Status:** Stages 2–5 Complete (EDA $\rightarrow$ Feature Engineering $\rightarrow$ Modeling $\rightarrow$ Evaluation) | Ready for Stage 6 (`App/`)
+**Status:** Stages 1–6 Complete (Data Pipeline $\rightarrow$ EDA $\rightarrow$ Feature Engineering $\rightarrow$ Modeling $\rightarrow$ Evaluation $\rightarrow$ Streamlit `App/` & `Monitoring/`)
 
 > **Living Document Purpose:** This README tracks empirical findings, feature engineering contracts, modeling benchmarks, and architectural decisions as we progress through the data science lifecycle. Every stage updates this document so the final update of `Proposed_Solution_final_v4.pdf` and deployed application (`App/`) remain strictly grounded in verified evidence.
 
@@ -78,5 +78,5 @@ Saved production artifacts in `Models/` (`query_category_pipeline.joblib`, `quer
 - [x] **Stage 3 Feature Engineering:** Execute `Notebooks/03_feature_engineering/Student_Voice_Feature_Engineering.ipynb`.
 - [x] **Stage 4 Modeling:** Execute `Notebooks/04_modeling/Student_Voice_Modeling.ipynb` and save `Models/` artifacts.
 - [x] **Stage 5 Model Evaluation:** Execute `Notebooks/05_model_evaluation/Student_Voice_Model_Evaluation.ipynb` and verify calibration/fairness.
-- [ ] **Stage 6 (`App/`):** Build the Streamlit **Student-Voice** application (Student Query/Petition Portal, SRC Queue Tracker, Management Early-Warning Scorecard Dashboard, Learn Hub, Institution-Only Sasria Hub) powered directly by `Models/` and `Data/Clean/Features/fe_institution_priors.csv`.
-- [ ] **Final Documentation:** Update `Proposed_Solution_final_v4.pdf` $\rightarrow$ final Technical Report & Presentation deliverables for DIRISA 2026.
+- [x] **Stage 6 (`App/` & `Monitoring/`):** Built and verified the Streamlit **Student-Voice** application (`App/app.py`, `App/engine.py`) and drift/correction logging (`Monitoring/monitoring_utils.py`), passing all 5-page `AppTest` checks with zero exceptions.
+- [ ] **Final Submission Packaging:** Update/export final presentation slides & demonstration recording for DIRISA 2026.
