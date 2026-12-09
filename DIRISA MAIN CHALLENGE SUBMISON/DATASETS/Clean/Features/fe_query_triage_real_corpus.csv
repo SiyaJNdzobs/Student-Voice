@@ -1,0 +1,40 @@
+source,target_category,clean_text,kw_funding,kw_student_debt,kw_accommodation,kw_food_support,kw_academic_access,kw_campus_services,kw_communication,external_agency_hint,urgency_tone_hits,text_char_len,text_word_count
+FMF_Demands_2015_16,Student Debt,"Free quality decolonised education (phased, free for poor first)",0,0,0,0,0,0,0,0,0,64,9
+FMF_Demands_2015_16,Funding,"Address the ""missing middle"" (too rich for NSFAS, too poor to pay fees)",1,1,0,0,0,0,0,1,0,71,13
+FMF_Demands_2015_16,Academic Access,Decolonisation of the education system; de-commodification; curriculum review; sector transformation,0,0,0,0,1,0,0,0,0,100,10
+FMF_Demands_2015_16,Student Debt,"Free education covering tuition, accommodation, food, books, study materials and travel",0,0,1,1,1,0,0,0,0,87,11
+FMF_Demands_2015_16,Funding,De-commodification of education; eradication of tuition fees; funding model without competition,1,1,0,0,0,0,0,0,0,95,11
+FMF_Demands_2015_16,Student Debt,0% fee increment (zero percent) across all universities,0,1,0,0,0,0,0,0,0,55,8
+FMF_Demands_2015_16,Campus Services,End outsourcing / insourcing of service workers,0,0,0,0,0,1,0,0,0,47,7
+FMF_Demands_2015_16,Student Debt,Scrap all student debt,0,1,0,0,0,0,0,0,0,22,4
+FMF_Demands_2015_16,Academic Access,Curriculum transformation,0,0,0,0,1,0,0,0,0,25,2
+FMF_Demands_2015_16,Accommodation,Decent and affordable student accommodation,0,0,1,0,0,0,0,0,0,43,5
+FMF_Demands_2015_16,Campus Services,End rape culture on university campuses,0,0,0,0,0,0,0,0,0,39,6
+FMF_Demands_2015_16,Academic Access,Language of instruction (some institutions),0,0,0,0,0,0,0,0,0,43,5
+FMF_Demands_2015_16,Funding,Free education to include poor students across TVET sector; TVET underfunding and NSFAS challenges,1,0,0,0,0,0,0,1,0,98,14
+FMF_Demands_2015_16,Communication,Chose not to affiliate to SAUS in 2016; preferred engagement with management over striking,0,0,0,0,0,0,1,0,0,90,14
+FMF_Timeline_2015_16,Academic Access,#RhodesMustFall begins; focus on lack of institutional transformation and Rhodes statue,0,0,0,0,0,0,0,0,0,87,11
+FMF_Timeline_2015_16,Academic Access,Open Stellenbosch movement emerges against slow transformation; language an issue,0,0,0,0,0,0,0,0,0,81,10
+FMF_Timeline_2015_16,Funding,USAf and University Council Chairs Forum write to President Zuma requesting meeting on crisis; concern about violence at start of 2016 and unfunded NSFAS students,1,0,0,0,0,0,0,1,1,162,25
+FMF_Timeline_2015_16,Student Debt,"Wits Fees Must Fall begins after SRC lost council vote on fees; about 5,000 at height; Wits had announced 10.5% fee increase",0,1,0,0,0,0,0,0,0,124,22
+FMF_Timeline_2015_16,Funding,"Meeting of President, ministers, USAf and UCCF; Presidential Task Team established to mitigate unrest at start of 2016",0,0,0,0,0,0,0,0,0,118,18
+FMF_Timeline_2015_16,Student Debt,"Minister brokers agreement that fee increases be capped at 6%; students reject, demand 0% increment",0,1,0,0,0,0,0,0,0,99,15
+FMF_Timeline_2015_16,Student Debt,Students and workers protest at Parliament during medium-term budget speech; calls for free education and end to outsourcing; stun grenades and tear gas used; 23 arrested,0,0,0,0,0,0,0,0,0,170,26
+FMF_Timeline_2015_16,Student Debt,Protests at Luthuli House (one day before Union Buildings march),0,0,0,0,0,0,0,0,0,64,10
+FMF_Timeline_2015_16,Student Debt,"Thousands march; students incensed at President silence; fires started, police van overturned; tear gas and rubber bullets",0,0,0,0,0,0,0,0,0,122,17
+FMF_Timeline_2015_16,Student Debt,USAf proposes 0% increment for 2016 and a Presidential Commission; students agree,0,0,0,0,0,0,0,0,0,81,12
+FMF_Timeline_2015_16,Funding,Costs 0% increase for 2016 at R2.330bn; NSFAS shortfall 2013-2015 at R2.543bn,1,0,0,0,0,0,0,1,0,77,12
+FMF_Timeline_2015_16,Student Debt,"Renewed protest; demands widen to scrapping student debt, ending outsourcing, curriculum transformation, affordable accommodation, ending rape culture; language of instruction at some institutions",0,1,1,0,1,0,0,0,0,196,23
+FMF_Timeline_2015_16,Student Debt,"Minister announces 2017 fee increases decided by councils but not above 8%; 0% for households earning under R600,000",0,1,0,0,0,0,0,0,0,116,18
+FMF_Timeline_2015_16,Student Debt,Part of law library burned,0,0,0,0,1,0,0,0,0,26,5
+Text_Prov_2015_26,Funding,National fee protests (#FeesMustFall) across 14 universities; the national department put the resulting damage at about R300 million.,0,1,0,0,0,0,0,0,0,133,18
+Text_Prov_2015_26,Funding,Universities later reported direct damage of more than R786 million across the 2015/16 to 2017/18 protest period.,0,0,0,0,0,0,0,0,0,113,17
+Text_Prov_2015_26,Communication,Violent student protests at Fort Hare in 2025 with heavy destruction. Parliament's higher education committee chair said they could have been avoided and that council shares blame; the minister said criminal elements took over.,0,0,0,0,0,0,0,0,0,227,34
+Text_Prov_2015_26,Funding,Students protesting peacefully over delayed NSFAS payments; college offices were later set alight in Kimberley (June 2025). NSFAS cited transitional challenges in its payment arrangements.,1,0,0,0,0,0,0,1,1,188,25
+Text_Prov_2015_26,Communication,Students raised a number of grievances and described a lack of urgency and communication; Student Affairs said it was in constant communication.,0,0,0,0,0,0,1,0,0,144,22
+Text_Prov_2015_26,Student Debt,Students barricaded the campus in a dispute over fee payment (headline-level information only).,0,1,0,0,0,1,0,0,0,95,13
+EWN_CPUT_2026,Funding,Financial recovery plan. Removal of Vice-Chancellor and CFO; release of academic transcripts and certificates to NSFAS-funded students,1,1,0,0,1,0,0,1,0,134,17
+Labour_Disputes_2024,Campus Services,Strike for 7.5% (2024) plus 1.5% (2023) increase and unified bargaining forum; two other unions had already signed a deal,0,0,0,0,0,0,0,0,1,121,20
+Labour_Disputes_2024,Campus Services,Demand 7% vs 4% offered; entrance blockaded; police used rubber bullets and teargas on 26 Feb; students joined by 27 Feb,0,0,0,0,0,0,0,0,0,120,21
+Labour_Disputes_2024,Funding,Demanded 8%; university unilaterally implemented 6.9%; also housing allowance and medical aid,1,0,1,0,0,0,0,1,0,93,12
+Labour_Disputes_2024,Accommodation,"Renewed 8% demand, housing and medical benefits, and equality between Black and white staff",0,0,1,0,0,0,0,0,0,91,14

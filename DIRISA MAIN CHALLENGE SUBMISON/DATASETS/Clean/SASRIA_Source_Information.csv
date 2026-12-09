@@ -1,0 +1,2 @@
+﻿source_organisation,committee,document_title,document_date,meeting_date,meeting_webpage_url,pdf_source_url,downloaded_filename,extraction_date,relevant_pdf_pages,extraction_method
+Parliamentary Monitoring Group,NCOP Finance Committee,SASRIA SOC Limited Presentation,May 2026,5 May 2026,https://pmg.org.za/committee-meeting/42879/,https://pmg.org.za/files/260505SeCof_Sasria_SOC_-_April_2026.pdf,PMG_SASRIA_SOC_Limited_Presentation_April_2026.pdf,8 December 2026,PDF pages 33 and 34,Original presentation text extracted using PyMuPDF

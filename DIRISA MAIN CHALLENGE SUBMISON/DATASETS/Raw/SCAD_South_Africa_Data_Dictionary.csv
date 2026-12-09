@@ -1,0 +1,32 @@
+﻿Variable,Meaning,Use / interpretation
+eventid,Unique SCAD event identifier,Use to identify events and link SCAD-OPs.
+startdate,Event start date,Recorded start date.
+enddate,Event end date,Recorded end date.
+styr,Start year,Calendar year event began.
+stmo,Start month,Numeric month event began.
+duration,Event duration,Duration recorded by SCAD.
+etype,Event type,1 organised demonstration; 2 spontaneous demonstration; 3 organised violent riot; 4 spontaneous violent riot; 5 general strike; 6 limited strike; 7 pro-government violence/repression; 8 anti-government violence; 9 extra-government violence; 10 intra-government violence.
+escalation,Escalation,SCAD-coded escalation during the event; consult codebook for category values.
+actor1 / actor2 / actor3,Actors,Groups or individuals involved in the event.
+target1 / target2,Targets,Groups or institutions targeted.
+cgovtarget / rgovtarget,Government target indicators,SCAD-coded government-target fields; consult codebook for exact interpretation.
+npart,Participant-size category,SCAD-coded participant estimate category; consult codebook for category boundaries and unknown values.
+ndeath,Reported deaths,SCAD-coded death count; special missing/unknown codes are described in codebook.
+repress,Repression,SCAD-coded government repression; consult codebook for values.
+elocal / ilocal,Event locality / individual locality,Location description fields; multi-location events may have multiple source rows.
+sublocal,Location sequence,"For event-level analysis, source codebook advises retaining sublocal = 1 to avoid counting a multi-location event more than once."
+locnum / gislocnum,Location type / geocoding category,SCAD geographic classification fields; consult codebook.
+issue1 / issue2 / issue3,Issue codes,Issue categories; 7 = education. Consult codebook for all category definitions.
+issuenote,Event narrative,"Short event description; newswire-derived, not a standardised damage record."
+nsource,News source,Source indicator; see codebook.
+notes,Coder notes,Coder notes and qualifications.
+female_event / lgtbq_issue,Additional event flags,SCAD-coded fields; consult codebook.
+acd_questionable,Questionable event flag,SCAD/ACD source-quality flag; consult codebook.
+latitude / longitude,Coordinates,Geographic coordinates; precision varies.
+geo_comments / location_precision,Geographic notes,Geocoding comments and location precision information.
+education_candidate_flag,Derived screening flag,Event identified in initial education-related screen using candidate review. Not a definitive label.
+education_candidate_type,Derived screening description,Separates higher-education-context candidates from broader contextual records.
+damage_wording_screen_flag,Derived screening flag,Keyword screen across issuenote and notes; requires human verification and is not a damage outcome.
+damage_wording_review_note,Derived review note,Clarifies interpretation of the keyword screen.
+SCAD-OPs eventid,Link key,Join SCAD-OPs to event records by eventid; keep OPs as a separate table because multiple actors/targets are coded.
+SCAD-OPs domain 09,Education domain,"Includes students, administrators, teachers and educational institutions at all levels; does not alone prove a university protest."
