@@ -33,7 +33,7 @@ Across Stellenbosch [8] and Rhodes [9, 16], students and SRCs cited poor urgency
 
 ## 2. Proposed Solution
 
-### Evidence-Informed Data Pipeline (`Data/Raw/` $\rightarrow$ `Data/Clean/` $\rightarrow$ `Data/Merged/`)
+### Evidence-Informed Data Pipeline 
 We constructed a `34`-dataset empirical corpus in `Data/Merged/` strictly scoped to South Africa (`2000–2026`), integrating:
 * **Conflict & Escalation:** `SCAD_Master_Events_OPs` (`531` national events `2000–2017`; `13` screened education candidates), `#FeesMustFall` timeline and formal demands (`FMF_Protest_Timeline`, `FMF_Student_Grievances_Demands`), `University_Labour_Disputes_2024` (`CWAO`), `Text_Prov_Incident_Evidence` (`n=6`), `SAnews` (`n=33`), and `EWN` (`CPUT 2026`).
 * **Enrolment & Normalization:** DHET `University_Institutional_Context` (`25` universities), `University_Campus_Reference` (`120` campuses across `26` universities), `University_First_Time_Undergraduates` (`2009–2014`), `TVET_Institutional_Context` (`50` colleges; `702,383` students), and `NSFAS_Loans_Bursaries_2011_2014` (`R5.68bn` $\rightarrow$ `R8.96bn`).
