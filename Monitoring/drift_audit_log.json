@@ -1,12 +1,12 @@
 [
   {
-    "timestamp_utc": "2026-12-09T02:31:30Z",
-    "total_active_tickets": 7,
+    "timestamp_utc": "2026-12-09T04:43:56Z",
+    "total_active_tickets": 6,
     "low_confidence_review_rate": 0.0,
     "contested_tickets": 0,
     "campus_tier_distribution": {
-      "Low": 169,
-      "Medium": 1
+      "Low": 166,
+      "Medium": 4
     }
   }
 ]

@@ -1,0 +1,41 @@
+[
+  {
+    "review_id": "REV-001",
+    "reviewer_role": "SPU Undergraduate Student (Kimberley)",
+    "institution_name": "Sol Plaatje University",
+    "rating": 5,
+    "ease_of_use": "Clear & Easy",
+    "comment": "Having an instant ticket number, SLA date, and seeing both the SRC officer and Bursaries Deputy removes the guesswork after submitting.",
+    "date_submitted": "2026-12-09",
+    "submitted_timestamp_utc": "2026-12-09T04:43:56Z",
+    "email_recipient": "siyajndzobs@gmail.com",
+    "email_dispatch_status": "Baseline Seed",
+    "illustrative_demo": true
+  },
+  {
+    "review_id": "REV-002",
+    "reviewer_role": "SRC Welfare Representative (NC Urban TVET)",
+    "institution_name": "Northern Cape Urban TVET College",
+    "rating": 5,
+    "ease_of_use": "Clear & Easy",
+    "comment": "Separation between external NSFAS delays and campus maintenance helps the SRC escalate to the right decision-maker early.",
+    "date_submitted": "2026-12-09",
+    "submitted_timestamp_utc": "2026-12-09T04:43:56Z",
+    "email_recipient": "siyajndzobs@gmail.com",
+    "email_dispatch_status": "Baseline Seed",
+    "illustrative_demo": true
+  },
+  {
+    "review_id": "REV-003",
+    "reviewer_role": "Campus Support Officer (NC Rural TVET)",
+    "institution_name": "Northern Cape Rural TVET College",
+    "rating": 4,
+    "ease_of_use": "Clear & Easy",
+    "comment": "The 7-day overdue alert and plain-language category check make weekly student-affairs triage much faster across rural campuses.",
+    "date_submitted": "2026-12-09",
+    "submitted_timestamp_utc": "2026-12-09T04:43:56Z",
+    "email_recipient": "siyajndzobs@gmail.com",
+    "email_dispatch_status": "Baseline Seed",
+    "illustrative_demo": true
+  }
+]

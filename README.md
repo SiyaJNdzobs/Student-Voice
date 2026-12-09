@@ -1,21 +1,64 @@
 # Student-Voice
 
-**Transparent grievance-to-resolution, early-warning, and risk-education platform for South African higher education institutions** *(DIRISA Student Datathon Challenge 2026 — Team OptiMinds, Sol Plaatje University)*.
+**Making campus communication transparent, spotting student frustration early, and protecting South African higher-education institutions.**  
+*(DIRISA Student Datathon Challenge 2026 — Team OptiMinds, Sol Plaatje University)*
 
-Opted Challenge Pillars: **Early Intervention** and **Education**, with **Sasria** integrated as a core institutional resilience stakeholder while strictly upholding students' right to lawful, peaceful protest.
-
-**Deployed App:** `[Live App Link — Local Ready via streamlit run App/app.py | Cloud URL Pending]`
+**Live App:** [Launch Student Voice Platform](https://studentvoice.streamlit.app/)
 
 ---
 
-## What the App Does
+## What Student Voice Does (In Plain Language)
 
-**Student-Voice** replaces fragmented letters, emails, and unlogged meetings with one transparent workspace across a public National Overview and four connected portals (`App/app.py` + `App/engine.py`):
-1. **National Stability & Risk Overview (Landing Page):** Displays the `2000–2026` national higher-education infrastructure damage timeline (`Q1021`, `SAnews`, `Business Day`, `Ministry`, `Parliament/DM`), academic-calendar protest seasonality (`SCAD`), and coded grievance drivers (`57.1%` funding/fees), alongside core Sasria special-risk context and portal entry cards.
-2. **Student Portal:** Submit private queries or collective petitions, preview automated Hybrid NLP routing (`conf < 0.65` human review flag), inspect external-agency tags (`NSFAS`, `DHET`, `Municipality`), contest classifications, and track live SLA progress.
-3. **SRC & Handler Queue:** Prioritizes tickets by SLA urgency and repeat/collective escalation stage, filters external bottlenecks, and logs confirmed handler corrections into `Monitoring/handler_corrections_log.csv`.
-4. **Management Dashboard & Core Sasria Resilience Hub:** Shows the campus-level `Low (<35)`, `Medium (35–64)`, and `High (>=65)` Early-Warning Scorecard (`0.766` ROC-AUC), live stress simulator, and an isolated **Sasria Resilience Hub** (strictly walled off from all student grievance records).
-5. **Learn Hub & Platform Transparency:** Explains query routing, SLA timelines, peaceful protest protections, and verified empirical costs of property damage.
+When students have urgent concerns—like delayed NSFAS allowances, historic fee debt blocking registration, or broken residence facilities—their complaints are often scattered across emails, letters, and ad-hoc meetings with no clear tracking or response deadline. When issues go unanswered for weeks, frustration escalates into campus shutdowns and costly property damage.
+
+**Student Voice** gives students, SRCs, university/TVET management, and Sasria one shared, transparent workspace built on two challenge pillars (**Early Intervention** and **Education**), while fully protecting students' constitutional right to lawful, peaceful protest:
+
+1. **Public Overview (`Landing Page`):** Shows the real `2000–2026` history of campus infrastructure damage across South Africa, when protests happen during the academic year (`Feb–Mar` registration and `Sep–Oct` pre-exam periods), and the main causes behind them (`57.1%` come from funding/NSFAS delays and fee/debt disputes).
+2. **Student Portal (Northern Cape Pilot):** Students across Sol Plaatje University, Northern Cape Urban TVET College, Northern Cape Rural TVET College, and UNISA Kimberley can submit a private query or start/sign a group petition. Submitting gives an immediate **Confirmation Receipt** with a ticket number, exact response SLA deadline, named SRC portfolio officer, and School Management deputy—plus an interactive status tracker.
+3. **SRC & Handler Queue (Northern Cape Pilot):** Orders open Northern Cape tickets by urgency and days unanswered (automatically flagging overdue issues ≥7 days old) so SRCs and Student Affairs resolve bottlenecks early and log any category corrections.
+4. **Management Early-Warning Dashboard & Core Sasria Resilience Hub:** Shows each pilot campus's **Low / Medium / High** Escalation Pressure score (`0–100`) driven by live ticket backlogs, funding delays, exclusions, and calendar timing—helping management act early. It also includes an isolated **Sasria Resilience Hub** for institutional risk offices to review special-risk exposure and cover readiness (**student grievance details never reach Sasria, insurers, or campus security**).
+5. **Learn Hub & Platform Reviews:** Plain-language guides on how to log complaints, expected turnaround times, peaceful protest rights, verified #FMF / 2020–21 repair costs, and an interactive **Platform Reviews** board for Northern Cape pilot user feedback.
+
+---
+
+## Model Performance Summary
+
+Every model in `Models/` was built to support people (never replace human judgment) and tested on strict out-of-time and cross-domain checks:
+
+* **Query Routing Model (`TF-IDF + Logistic Regression` + `Keyword Rule Fallback`):**
+  * **100.0% accuracy / Macro-F1** on clean structured intake benchmarks (`11,723` chronological test tickets and 5-fold template-disjoint tests).
+  * **62.4% Macro-F1** (Rule baseline) / **61.3% Macro-F1** (`59.0%` accuracy, Hybrid) when tested zero-shot on `39` real historical protest and policy texts—automatically flagging `46.2%` of uncertain cases (`confidence < 0.65`) for human handler confirmation until live Northern Cape pilot student queries are collected.
+* **Campus Early-Warning Indicator (`6-Driver Weighted Risk Scorecard`):**
+  * **0.766 ROC-AUC (`0.461` PR-AUC)** on out-of-time testing across `2023–2026` (`4,431` campus-months), matching `L2 Logistic Regression` (**0.769 ROC-AUC**) and `HistGradientBoosting` (**0.767 ROC-AUC**), and far outperforming a model using static history alone (**0.572 ROC-AUC**).
+  * Campus-months scored as **High Risk (`>=65`)** had a **48.5%** next-month damage rate (concentrating **42.4%** of all damage events inside just **16.7%** of campus-months). Combined **Medium + High** alerts catch **84.8%** of property-damage events.
+
+---
+
+## How the Project Was Built (`Data → Notebooks → App`)
+
+1. **Data Collection & Cleaning (`Notebooks/01_data_collection and cleaning/`):** Collected parliamentary replies (`Q1021`), DHET enrolment & NSFAS reports, SCAD conflict events (`2000–2017`), Commission of Inquiry `#FeesMustFall` records, Sasria special-risk histories (`1994–2026`), and news/labour records into `Data/Clean/`, while keeping `Data/Raw/` untouched.
+2. **Exploratory Data Analysis (`Notebooks/02_Exploratory Data Analysis/`):** Analyzed all `34` verified tables in `Data/Merged/` across `120` university campuses (`26` universities) and `50` TVET colleges—proving why losses must be normalized per student and why external NSFAS delays must be tracked separately.
+3. **Feature Engineering (`Notebooks/03_feature_engineering/`):** Built clean, zero-leakage feature tables in `Data/Clean/Features/` covering `170` higher-education sites, `12` calendar stress weights, `46,658` intake tickets, and `20,887` campus-month records.
+4. **Modeling & Evaluation (`Notebooks/04_modeling/` & `05_model_evaluation/`):** Trained, calibrated, and audited models across all `9` South African provinces and campus types, saving production artifacts in `Models/`.
+5. **App & Monitoring (`App/` & `Monitoring/`):** Deployed the interactive Streamlit platform (`App/app.py`, `App/engine.py`) with de-identified correction and drift logging (`Monitoring/`).
+
+---
+
+## Project Structure
+
+```text
+Student-Voice/
+├── App/                  # Live Streamlit web app (app.py, engine.py, data/pilot_tickets.json & platform_reviews.json)
+├── Data/
+│   ├── Raw/              # Original source datasets (read-only, 38 files)
+│   ├── Clean/            # Cleaned tables (40 CSVs) & engineered Features/ (6 CSVs)
+│   └── Merged/           # 34 verified empirical & reference CSVs used in EDA
+├── Docs/                 # Challenge brief, Proposed_Solution (.md/.pdf), living README & data notes
+├── Models/               # Saved classification & early-warning pipelines + evaluation_summary.json
+├── Monitoring/           # Handler correction logs & model drift audit utilities
+├── Notebooks/            # Step-by-step documented notebooks (Stages 01 to 05)
+└── requirements.txt      # Pinned dependencies for Streamlit Cloud deployment
+```
 
 ### Run Locally
 ```bash
@@ -25,55 +68,13 @@ streamlit run App/app.py
 
 ---
 
-## Project Structure
+## Team OptiMinds (Sol Plaatje University)
 
-```text
-Student-Voice/
-├── Docs/                                      # Challenge brief, living design log & Final Proposed Solution
-│   ├── DIRISA_Student_Challenge_Brief_2026_FINAL 1.pdf
-│   ├── Proposed_Solution.md                   # Final data-informed solution text
-│   ├── Proposed_Solution.pdf                  # Final 5-page formatted solution document
-│   ├── problem_understanding.md               # Verified business & data understanding
-│   └── README.md                              # Living progress & architecture log
-├── Data/
-│   ├── Raw/                                   # Read-only collected & provided datasets (38 files)
-│   ├── Clean/                                 # Cleaned tables (40 CSVs) & engineered Features/ (6 CSVs)
-│   └── Merged/                                # 34 verified empirical & reference CSVs for EDA
-├── Notebooks/                                 # End-to-end documented notebooks (Stages 01–05)
-│   ├── 01_data_collection and cleaning/       # Collection and Cleaning1, 2, 3 (.ipynb)
-│   ├── 02_Exploratory Data Analysis/          # Student_Voice_Comprehensive_EDA.ipynb (all 34 Merged CSVs)
-│   ├── 03_feature_engineering/                # Student_Voice_Feature_Engineering.ipynb
-│   ├── 04_modeling/                           # Student_Voice_Modeling.ipynb
-│   └── 05_model_evaluation/                   # Student_Voice_Model_Evaluation.ipynb
-├── Models/                                    # Saved pipelines, scorecard config & evaluation_summary.json
-├── App/                                       # Deployed dashboard application (Stage 6)
-├── Monitoring/                                # Drift & retraining monitoring logs
-└── requirements.txt
-```
-
----
-
-## End-to-End Data & Modeling Pipeline
-
-1. **Collection & Cleaning (`01_data_collection and cleaning/`):** Scraped/parsed parliamentary (Q1021, PMG Sasria May 2026), DHET, NSFAS, SCAD (`2000–2017`), #FeesMustFall Commission, SAnews, EWN, and CWAO sources into `Data/Clean/`, preserving `Data/Raw/` read-only and quarantining synthetic simulation tables (`data_dictionary_clean.csv`).
-2. **Exploratory Data Analysis (`02_Exploratory Data Analysis/`):** Audited all `34` empirical tables in `Data/Merged/` across `120` university campuses (`26` universities) and `50` TVET colleges—establishing size-normalized risk (`Fort Hare R91.86/stu`, `Ehlanzeni R282.3/stu`), bimodal academic-calendar seasonality (`Feb–Mar 38.5%`, `Sep–Oct 46.2%`), `57.1%` funding/fee grievance dominance, and Sasria's `42.4%` (`R779.6m`) non-CAT exposure to student protests.
-3. **Feature Engineering (`03_feature_engineering/`):** Built `Data/Clean/Features/` enforcing zero intake/temporal leakage: Laplace-smoothed calendar weights (`12` months), unified `170`-site priors, `46,658` clean intake triage records + `39` real texts, and `20,887` consecutive campus-months (`29` normalized ratios, live backlog metrics, missingness flags, and rolling momentum).
-4. **Modeling & Evaluation (`04_modeling/` & `05_model_evaluation/`):** Trained, calibrated, and audited both models for fairness across all `9` provinces, `3` university types, and `3` campus settings (`Models/`).
-
----
-
-## Model Evaluation Summary
-
-| Model | Evaluation Scope | Key Verified Metrics | Deployment Role |
-| :--- | :--- | :--- | :--- |
-| **Query Classifier** (`TF-IDF + LogisticRegression` + `Rule-Lexicon Fallback <0.65`) | Sandbox Chrono (`n=11,723`) & Template-Disjoint `GroupKFold`; Zero-shot Real Corpus (`n=39`) | Sandbox: **100.0% Acc / Macro-F1**<br>Real Text (`n=39`): **62.4% Macro-F1** (Rule) / **61.3% Macro-F1** (`59.0%` Acc, Hybrid; flags `46.2%` for human review) | Orders handler queues with human confirmation; retrained once Northern Cape pilot student tickets arrive |
-| **Early-Warning Indicator** (`6-Driver Weighted Risk Scorecard 0–100`) | Out-of-Time Test (`2023–2026`, `n=4,431` campus-months; base rate `19.05%`) | **ROC-AUC = 0.766** \| **PR-AUC = 0.461** \| **Brier = 0.129**<br>(`High >=65`: **48.5%** damage risk in `16.7%` of months; `Med+High` catches **84.8%** of events) | Transparent Day-1 campus alert badges (`Low / Medium / High`) across Management dashboards |
-| **Early-Warning ML Companions** (`L2 LogisticReg` / `HistGradientBoosting`) | Out-of-Time Test (`2023–2026`, `n=4,431`) vs. Static Prior Baseline | `L2 LogisticReg`: **0.769 ROC-AUC / 0.470 PR-AUC**<br>`HistGB`: **0.767 ROC-AUC / 0.464 PR-AUC**<br>`Static Prior`: **0.572 ROC-AUC / 0.236 PR-AUC** | Calibrated probability companion & 2-month publication-lag check (`0.704` ROC-AUC) |
-
----
-
-## Working Rules
-
-1. **Never overwrite `Data/Raw/`:** All collected/provided files remain untouched in `Data/Raw/`.
-2. **All cleaned and engineered datasets go to `Data/Clean/`** (and verified empirical merges to `Data/Merged/`).
-3. **Keep notebooks stage-aligned:** Follow stages `01` through `05` with documented code blocks and plain-English interpretations.
+| Team Member | GitHub Profile | Program |
+| :--- | :--- | :--- |
+| Siyabonga José Ndzobondzobo | [SiyaJNdzobs](https://github.com/SiyaJNdzobs) | ICT |
+| Lehlogonolo Mothibi | [LEHLOGONOLO09](https://github.com/LEHLOGONOLO09) | Computer Science |
+| Machuene Des Rakobela | [Des-star-droid](https://github.com/Des-star-droid) | ICT |
+| Seraphine Mutwambaka Bharula | [Starfire-star](https://github.com/Starfire-star) | Computer Science |
+| Simamkele Jokose | [Princess24-maker](https://github.com/Princess24-maker) | ICT |
+| Jodeane Kyle Bee | [Jodeane](https://github.com/Jodeane) | — |
