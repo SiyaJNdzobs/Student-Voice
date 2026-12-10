@@ -18,6 +18,12 @@ from urllib.parse import quote
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
+
+from Monitoring import monitoring_utils
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -268,6 +274,80 @@ def classify_query(
         "expected_response_by": expected_by,
         "response_duration_text": duration_text,
         "calendar_stress_weight": float(cal_map.get(month, 1.0)),
+    }
+
+
+def learn_from_user_feedback(
+    artifacts: dict[str, Any],
+    ticket_id: str,
+    campus_id: str,
+    query_text: str,
+    confirmed_category: str,
+    source_role: str = "Handler Confirmation",
+    feedback_weight: float = 35.0,
+) -> dict[str, Any]:
+    """
+    Closed-loop continual learning for Model 1:
+    1. Records confirmed/corrected de-identified feedback to Monitoring/confirmed_feedback_corpus.csv.
+    2. Re-fits Word TF-IDF + LogisticRegression (C=1.0, balanced) over the deduplicated baseline
+       templates (weight=1.0) plus verified user/handler feedback samples (weight=feedback_weight).
+    3. Saves updated Models/query_category_pipeline.joblib and updates artifacts['query_pipe'] live.
+    """
+    lex_rules = artifacts["lex_rules"]
+    feats = extract_query_lexicon_features(query_text, lex_rules)
+    kw_cols = [
+        "kw_funding", "kw_student_debt", "kw_accommodation", "kw_food_support",
+        "kw_academic_access", "kw_campus_services", "kw_communication",
+        "external_agency_hint", "urgency_tone_hits",
+    ]
+    monitoring_utils.record_confirmed_training_sample(
+        repo_root=REPO_ROOT,
+        ticket_id=ticket_id,
+        campus_id=campus_id,
+        clean_text=feats["clean_text"],
+        target_category=confirmed_category,
+        kw_features={c: feats[c] for c in kw_cols},
+        source_role=source_role,
+    )
+
+    sb_path = FE_DIR / "fe_query_triage_sandbox.csv"
+    sb_df = pd.read_csv(sb_path, usecols=["clean_text", "target_category"] + kw_cols, low_memory=False)
+    base_df = sb_df.drop_duplicates(subset=["clean_text"]).copy()
+    base_df["sample_weight"] = 1.0
+
+    fb_df = monitoring_utils.load_confirmed_training_samples(REPO_ROOT)
+    fb_df = fb_df[fb_df["clean_text"].astype(str).str.len() > 2].copy()
+    fb_df["sample_weight"] = float(feedback_weight)
+
+    train_df = pd.concat(
+        [base_df[["clean_text", "target_category"] + kw_cols + ["sample_weight"]],
+         fb_df[["clean_text", "target_category"] + kw_cols + ["sample_weight"]]],
+        ignore_index=True,
+    )
+
+    new_pipe = Pipeline([
+        ("features", ColumnTransformer([
+            ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_features=4000, sublinear_tf=True), "clean_text"),
+            ("lex", "passthrough", kw_cols),
+        ])),
+        ("clf", LogisticRegression(max_iter=1000, C=1.0, class_weight="balanced", random_state=42)),
+    ])
+    new_pipe.fit(
+        train_df[["clean_text"] + kw_cols],
+        train_df["target_category"],
+        clf__sample_weight=train_df["sample_weight"].values,
+    )
+
+    pipe_path = MODELS_DIR / "query_category_pipeline.joblib"
+    joblib.dump(new_pipe, pipe_path)
+    artifacts["query_pipe"] = new_pipe
+
+    post_check = classify_query(query_text, artifacts)
+    return {
+        "feedback_samples_total": int(len(fb_df)),
+        "base_templates_total": int(len(base_df)),
+        "retrained_prediction": post_check["predicted_category"],
+        "retrained_confidence": post_check["tfidf_confidence"],
     }
 
 
