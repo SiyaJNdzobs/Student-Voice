@@ -9,9 +9,9 @@
     "Student Debt"
   ],
   "keyword_patterns": {
-    "Funding": "\\b(nsfas|funding|allowance|disbursement|bursary|financial aid|unfunded)\\b",
+    "Funding": "\\b(nsfas|funding|fuding|allowance|disbursement|bursary|financial aid|unfunded)\\b",
     "Student Debt": "\\b(debt|fee|fees|account|reconciliation|arrears|clearance|financial recovery)\\b",
-    "Accommodation": "\\b(accommodation|residence|res|housing|bed|beds|maintenance backlog)\\b",
+    "Accommodation": "\\b(accommodation|accomodation|residence|res|housing|bed|beds|maintenance backlog)\\b",
     "Food Support": "\\b(food|meal|meals|nutrition|voucher|hunger)\\b",
     "Academic Access": "\\b(academic|learning|resources|library|curriculum|transcript|registration|exam|study)\\b",
     "Campus Services": "\\b(campus|service|services|water|electricity|wifi|shuttle|facility|facilities|sanitation|security)\\b",
